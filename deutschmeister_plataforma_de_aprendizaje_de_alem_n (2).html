@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeutschMeister Total | Alemán Completo A1 a C2</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cream: '#FAF9F6',
+            navy: '#111827',
+            crimson: '#DC2626',
+            gold: '#EAB308',
+            emerald: '#10B981',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF9F6;
+      color: #111827;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    /* Animación de pulso para indicador de audio activo */
+    @keyframes soundWave {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .speaking-active {
+      animation: soundWave 0.7s infinite ease-in-out;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.25);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row bg-[#FAF9F6] text-[#111827] antialiased selection:bg-yellow-200 selection:text-gray-900">
+
+  <!-- ===================================================================== -->
+  <!-- BARRA LATERAL EN ESCRITORIO (SIDEBAR EDITORIAL)                       -->
+  <!-- ===================================================================== -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-[#111827] text-white border-r border-gray-800 z-40">
+    <!-- Franja bandera alemana -->
+    <div class="w-full h-1.5 flex shrink-0">
+      <div class="w-1/3 bg-black"></div>
+      <div class="w-1/3 bg-[#DC2626]"></div>
+      <div class="w-1/3 bg-[#EAB308]"></div>
+    </div>
+
+    <!-- Identidad de marca -->
+    <div class="p-6 border-b border-gray-800">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('ruta')">
+        <div class="w-10 h-10 rounded-xl bg-gray-900 border border-gray-700 flex flex-col overflow-hidden shadow-lg shrink-0">
+          <div class="h-1/3 bg-black"></div>
+          <div class="h-1/3 bg-[#DC2626]"></div>
+          <div class="h-1/3 bg-[#EAB308]"></div>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">Deutsch<span class="text-[#EAB308]">Meister</span></span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-gray-400 mt-1 block">Total • A1 → C2</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Rango y Progreso en Sidebar -->
+      <div class="mt-5 bg-gray-800/80 border border-gray-700/80 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="sidebar-rank" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#EAB308] text-gray-900">Anfänger A1</span>
+          <span class="text-xs font-bold text-amber-400 flex items-center gap-1">
+            <i class="fa-solid fa-fire text-[#DC2626]"></i> <span id="sidebar-streak">1 día</span>
+          </span>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs font-medium text-gray-300 mb-1">
+            <span id="sidebar-xp" class="font-mono font-bold text-white">0 XP</span>
+            <span id="sidebar-pct" class="text-emerald-400 font-bold">0%</span>
+          </div>
+          <div class="w-full h-2 bg-gray-900 rounded-full overflow-hidden">
+            <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-[#DC2626] via-[#EAB308] to-[#10B981] transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegación Lateral -->
+    <nav class="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto">
+      <button onclick="switchTab('ruta')" id="side-tab-ruta" class="side-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-[#DC2626] text-white shadow-md transition">
+        <i class="fa-solid fa-map-location-dot w-5 text-center"></i>
+        <span>Ruta Curricular (A1–C2)</span>
+      </button>
+      <button onclick="switchTab('flashcards')" id="side-tab-flashcards" class="side-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-white transition">
+        <i class="fa-solid fa-layer-group w-5 text-center"></i>
+        <span>Flashcards & Audio</span>
+      </button>
+      <button onclick="switchTab('practica')" id="side-tab-practica" class="side-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-white transition">
+        <i class="fa-solid fa-flask-vial w-5 text-center"></i>
+        <span>Laboratorio & Exámenes</span>
+      </button>
+      <button onclick="switchTab('gramatica')" id="side-tab-gramatica" class="side-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-white transition">
+        <i class="fa-solid fa-book-atlas w-5 text-center"></i>
+        <span>Compendio Gramatical</span>
+      </button>
+      <button onclick="switchTab('progreso')" id="side-tab-progreso" class="side-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-white transition">
+        <i class="fa-solid fa-award w-5 text-center"></i>
+        <span>Mi Progreso MCER</span>
+      </button>
+    </nav>
+
+    <!-- Indicador de Voz Nativa en Footer de Sidebar -->
+    <div class="p-4 border-t border-gray-800 text-xs text-gray-400 space-y-2">
+      <div id="audio-status-badge" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-gray-800/70 border border-gray-700">
+        <i class="fa-solid fa-volume-high text-[#EAB308]"></i>
+        <span id="audio-status-text" class="truncate">Audio alemán (de-DE) listo</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER MÓVIL / TABLET                                                 -->
+  <!-- ===================================================================== -->
+  <header class="lg:hidden sticky top-0 z-40 bg-[#111827] text-white shadow-md">
+    <div class="w-full h-1 flex">
+      <div class="w-1/3 bg-black"></div>
+      <div class="w-1/3 bg-[#DC2626]"></div>
+      <div class="w-1/3 bg-[#EAB308]"></div>
+    </div>
+    <div class="px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5" onclick="switchTab('ruta')">
+        <div class="w-8 h-8 rounded-lg bg-gray-900 border border-gray-700 flex flex-col overflow-hidden">
+          <div class="h-1/3 bg-black"></div>
+          <div class="h-1/3 bg-[#DC2626]"></div>
+          <div class="h-1/3 bg-[#EAB308]"></div>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-base tracking-tight">Deutsch<span class="text-[#EAB308]">Meister</span></span>
+          <span class="text-[10px] text-gray-400 block leading-none">A1 → C2</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="mobile-rank" class="text-[11px] font-extrabold px-2 py-1 rounded-lg bg-[#EAB308] text-gray-900">A1</span>
+        <span class="text-xs font-mono font-bold bg-gray-800 px-2.5 py-1 rounded-lg border border-gray-700">
+          <i class="fa-solid fa-star text-[#EAB308] mr-1"></i><span id="mobile-xp">0</span>
+        </span>
+        <span class="text-xs font-bold bg-gray-800 px-2.5 py-1 rounded-lg border border-gray-700">
+          <i class="fa-solid fa-fire text-[#DC2626] mr-1"></i><span id="mobile-streak">1d</span>
+        </span>
+      </div>
+    </div>
+    <!-- Navegación Horizontal Móvil -->
+    <nav class="flex overflow-x-auto no-scrollbar px-3 pb-2.5 gap-1.5 border-t border-gray-800 pt-2">
+      <button onclick="switchTab('ruta')" id="mob-tab-ruta" class="mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-[#DC2626] text-white">
+        <i class="fa-solid fa-map mr-1"></i> Ruta A1–C2
+      </button>
+      <button onclick="switchTab('flashcards')" id="mob-tab-flashcards" class="mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-gray-300 bg-gray-800">
+        <i class="fa-solid fa-layer-group mr-1"></i> Flashcards
+      </button>
+      <button onclick="switchTab('practica')" id="mob-tab-practica" class="mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-gray-300 bg-gray-800">
+        <i class="fa-solid fa-flask-vial mr-1"></i> Práctica
+      </button>
+      <button onclick="switchTab('gramatica')" id="mob-tab-gramatica" class="mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-gray-300 bg-gray-800">
+        <i class="fa-solid fa-book-atlas mr-1"></i> Gramática
+      </button>
+      <button onclick="switchTab('progreso')" id="mob-tab-progreso" class="mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-gray-300 bg-gray-800">
+        <i class="fa-solid fa-award mr-1"></i> Progreso
+      </button>
+    </nav>
+  </header>
+
+  <!-- Toast Flotante -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL                                                   -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 lg:pl-72 min-w-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- VISTA 1: RUTA CURRICULAR COMPLETA A1 → C2 (24 MÓDULOS)              -->
+      <!-- =================================================================== -->
+      <section id="view-ruta" class="view-section space-y-6">
+        <!-- Hero Editorial -->
+        <div class="bg-[#111827] text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden border border-gray-800">
+          <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-[#DC2626]/15 blur-2xl pointer-events-none"></div>
+          <div class="absolute right-24 -bottom-16 w-64 h-64 rounded-full bg-[#EAB308]/10 blur-2xl pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2.5 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#EAB308] text-xs font-bold tracking-wide border border-white/10">
+                <span>MCER COMPLETO</span> • 24 Módulos Estructurados
+              </div>
+              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                De tus primeras palabras hasta la maestría nativa (<span class="text-[#EAB308]">A1 – C2</span>)
+              </h1>
+              <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                Cada módulo incluye teoría clara en español, tablas de referencia, vocabulario interactivo con audio nativo y diálogos o textos reales graduados por nivel.
+              </p>
+            </div>
+            <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 min-w-[260px] shrink-0">
+              <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+                <span>Progreso Global</span>
+                <span id="hero-pct" class="text-[#10B981] font-mono text-sm">0%</span>
+              </div>
+              <div class="w-full h-3 bg-gray-800 rounded-full overflow-hidden">
+                <div id="hero-progress-bar" class="h-full bg-gradient-to-r from-[#DC2626] via-[#EAB308] to-[#10B981] transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div class="flex justify-between items-center mt-3 text-xs text-gray-300">
+                <span id="hero-lessons-count">0 / 24 lecciones</span>
+                <span id="hero-xp-badge" class="font-mono font-bold text-[#EAB308]">0 XP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selector Visual de Niveles CEFR con Insignias de Progreso -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5" id="cefr-selector-grid">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+        <!-- Cabecera del Nivel Seleccionado -->
+        <div id="level-banner-info" class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 id="current-level-title" class="text-lg sm:text-xl font-extrabold text-[#111827]">Todos los Niveles (A1 – C2)</h2>
+            <p id="current-level-desc" class="text-xs sm:text-sm text-gray-600 mt-0.5">Explora los 24 módulos progresivos desde principiante absoluto hasta dominio literario y académico.</p>
+          </div>
+          <div class="text-xs font-semibold text-gray-500 bg-[#FAF9F6] px-3.5 py-2 rounded-xl border border-gray-200 shrink-0">
+            <i class="fa-solid fa-circle-info text-[#DC2626] mr-1"></i> +100 XP al completar cada módulo
+          </div>
+        </div>
+
+        <!-- Cuadrícula de Módulos -->
+        <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VISTA 2: ENTRENADOR DE VOCABULARIO & FLASHCARDS (48 TARJETAS A1-C2) -->
+      <!-- =================================================================== -->
+      <section id="view-flashcards" class="view-section hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-[#111827] text-[#EAB308] flex items-center justify-center text-base"><i class="fa-solid fa-layer-group"></i></span>
+              Entrenador de Vocabulario (A1 – C2)
+            </h2>
+            <p class="text-sm text-gray-600 mt-1">
+              Código de color por género: <span class="font-bold text-blue-600">der (Masc.)</span> • <span class="font-bold text-[#DC2626]">die (Fem.)</span> • <span class="font-bold text-[#10B981]">das (Neutro)</span>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="fc-level-filter" onchange="filterFlashcards()" class="bg-[#FAF9F6] border border-gray-300 text-[#111827] text-sm rounded-xl px-4 py-2.5 font-bold focus:ring-2 focus:ring-[#DC2626] focus:outline-none">
+              <option value="ALL">Todos los niveles (48 tarjetas)</option>
+              <option value="A1">Nivel A1 • Acceso (8)</option>
+              <option value="A2">Nivel A2 • Plataforma (8)</option>
+              <option value="B1">Nivel B1 • Umbral (8)</option>
+              <option value="B2">Nivel B2 • Avanzado (8)</option>
+              <option value="C1">Nivel C1 • Dominio Operativo (8)</option>
+              <option value="C2">Nivel C2 • Maestría (8)</option>
+            </select>
+            <button onclick="shuffleFlashcards()" class="px-4 py-2.5 rounded-xl bg-[#111827] hover:bg-gray-800 text-white text-sm font-bold transition flex items-center gap-2">
+              <i class="fa-solid fa-shuffle text-[#EAB308]"></i> Mezclar
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3D -->
+        <div class="max-w-2xl mx-auto">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span id="fc-counter" class="text-sm font-bold text-gray-600 font-mono">Tarjeta 1 de 48</span>
+            <span id="fc-status-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">
+              <i class="fa-solid fa-hourglass-half mr-1"></i> Aún aprendiendo
+            </span>
+          </div>
+
+          <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer" onclick="flipCard()">
+            <div id="flashcard-inner" class="relative w-full h-full transform-style-3d shadow-xl rounded-3xl">
+              <!-- FRENTE -->
+              <div id="fc-front-face" class="absolute inset-0 backface-hidden bg-white border-2 border-gray-200 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span id="fc-badge-level" class="px-3 py-1 rounded-lg bg-[#111827] text-[#EAB308] font-mono text-xs font-bold">A1</span>
+                  <span id="fc-word-type" class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Sustantivo • [ˈapfəl]</span>
+                </div>
+
+                <div class="text-center my-auto space-y-4">
+                  <span id="fc-gender-label" class="inline-block text-xs font-extrabold uppercase tracking-widest px-3 py-0.5 rounded-full bg-blue-50 text-blue-700">Masculino</span>
+                  <h3 id="fc-german-word" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-blue-700">der Apfel</h3>
+
+                  <div class="flex justify-center gap-3 pt-2" onclick="event.stopPropagation()">
+                    <button id="btn-speak-normal" onclick="speakCurrentFlashcard(1.0, this)" class="px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-red-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                      <i class="fa-solid fa-volume-high"></i> Escuchar
+                    </button>
+                    <button id="btn-speak-slow" onclick="speakCurrentFlashcard(0.65, this)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm transition flex items-center gap-2">
+                      <i class="fa-solid fa-gauge-simple-low"></i> Lento (0.65x)
+                    </button>
+                  </div>
+                </div>
+
+                <div class="text-center text-xs text-gray-400 flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-rotate"></i> Haz clic en la tarjeta para voltear
+                </div>
+              </div>
+
+              <!-- REVERSO -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-[#111827] text-white border-2 border-gray-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#EAB308]">Traducción y Uso Real</span>
+                  <button onclick="event.stopPropagation(); speakCurrentFlashcardExample(this)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-volume-high text-[#EAB308]"></i> Oír ejemplo
+                  </button>
+                </div>
+
+                <div class="text-center my-auto space-y-4">
+                  <h3 id="fc-spanish-word" class="text-2xl sm:text-4xl font-extrabold text-[#EAB308]">la manzana</h3>
+                  <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-left space-y-1.5">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Ejemplo en contexto:</p>
+                    <p id="fc-example-de" class="text-base sm:text-lg font-semibold text-white leading-snug">Ich esse jeden Morgen einen frischen Apfel.</p>
+                    <p id="fc-example-es" class="text-sm text-gray-300 italic">Como una manzana fresca cada mañana.</p>
+                  </div>
+                </div>
+
+                <div class="text-center text-xs text-gray-400">
+                  Haz clic para volver al frente
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controles de Tarjeta -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6">
+            <button onclick="prevFlashcard()" class="py-3 px-4 rounded-xl bg-white border border-gray-300 hover:bg-gray-50 font-bold text-sm text-gray-700 transition flex items-center justify-center gap-2 shadow-sm">
+              <i class="fa-solid fa-arrow-left"></i> Anterior
+            </button>
+            <button onclick="setCardMastery(false)" class="py-3 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-rotate-left"></i> Aún aprendiendo
+            </button>
+            <button onclick="setCardMastery(true)" class="py-3 px-4 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+              <i class="fa-solid fa-check"></i> Dominada (+15 XP)
+            </button>
+            <button onclick="nextFlashcard()" class="py-3 px-4 rounded-xl bg-[#111827] hover:bg-gray-800 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+              Siguiente <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VISTA 3: LABORATORIO DE PRÁCTICA Y EXÁMENES POR NIVEL               -->
+      <!-- =================================================================== -->
+      <section id="view-practica" class="view-section hidden space-y-6">
+        <!-- Barra Superior de Filtro de Nivel para Práctica -->
+        <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#111827]">Laboratorio de Práctica y Certificación</h2>
+            <p class="text-xs sm:text-sm text-gray-600">Filtra por nivel MCER y elige uno de los 4 modos de entrenamiento interactivo.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="practice-level-select" class="text-xs font-bold uppercase text-gray-500">Nivel:</label>
+            <select id="practice-level-select" onchange="onPracticeLevelChange()" class="bg-[#FAF9F6] border border-gray-300 rounded-xl px-3.5 py-2 text-sm font-bold text-[#111827] focus:ring-2 focus:ring-[#DC2626] focus:outline-none">
+              <option value="ALL">Todos (A1 – C2)</option>
+              <option value="A1">A1 • Principiante</option>
+              <option value="A2">A2 • Elemental</option>
+              <option value="B1">B1 • Intermedio</option>
+              <option value="B2">B2 • Intermedio Alto</option>
+              <option value="C1">C1 • Dominio Operativo</option>
+              <option value="C2">C2 • Maestría</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Selector de 4 Modos -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <button onclick="setPracticeMode('quiz')" id="pmode-quiz" class="pmode-card text-left p-4 rounded-2xl border-2 border-[#DC2626] bg-white shadow-md transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-red-100 text-[#DC2626] flex items-center justify-center"><i class="fa-solid fa-list-check"></i></span>
+              <span class="text-[11px] font-mono font-bold text-[#DC2626]">+20 XP</span>
+            </div>
+            <h3 class="font-bold text-sm text-[#111827]">1. Quiz Gramatical</h3>
+            <p class="text-xs text-gray-500 mt-1">Opción múltiple graduada A1–C2 con explicación detallada.</p>
+          </button>
+
+          <button onclick="setPracticeMode('articles')" id="pmode-articles" class="pmode-card text-left p-4 rounded-2xl border-2 border-gray-200 bg-white hover:border-[#EAB308] transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center"><i class="fa-solid fa-tags"></i></span>
+              <span class="text-[11px] font-mono font-bold text-amber-800">+15 XP</span>
+            </div>
+            <h3 class="font-bold text-sm text-[#111827]">2. Entrenador der/die/das</h3>
+            <p class="text-xs text-gray-500 mt-1">Domina géneros con reglas mnemotécnicas instantáneas.</p>
+          </button>
+
+          <button onclick="setPracticeMode('fill')" id="pmode-fill" class="pmode-card text-left p-4 rounded-2xl border-2 border-gray-200 bg-white hover:border-[#111827] transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-[#111827] text-[#EAB308] flex items-center justify-center"><i class="fa-solid fa-keyboard"></i></span>
+              <span class="text-[11px] font-mono font-bold text-gray-800">+25 XP</span>
+            </div>
+            <h3 class="font-bold text-sm text-[#111827]">3. Lückentext (Espacios)</h3>
+            <p class="text-xs text-gray-500 mt-1">Completa oraciones con teclado rápido ä, ö, ü, ß.</p>
+          </button>
+
+          <button onclick="setPracticeMode('exam')" id="pmode-exam" class="pmode-card text-left p-4 rounded-2xl border-2 border-gray-200 bg-white hover:border-[#10B981] transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-emerald-100 text-[#10B981] flex items-center justify-center"><i class="fa-solid fa-certificate"></i></span>
+              <span class="text-[11px] font-mono font-bold text-[#10B981]">+150 XP</span>
+            </div>
+            <h3 class="font-bold text-sm text-[#111827]">4. Simulacro Oficial</h3>
+            <p class="text-xs text-gray-500 mt-1">Examen Goethe / Telc / TestDaF cronometrado por nivel.</p>
+          </button>
+        </div>
+
+        <!-- Área de Trabajo del Ejercicio -->
+        <div id="practice-workspace" class="bg-white rounded-3xl border border-gray-200 shadow-lg p-6 sm:p-8 max-w-3xl mx-auto">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VISTA 4: COMPENDIO GRAMATICAL COMPLETO (A1 – C2)                    -->
+      <!-- =================================================================== -->
+      <section id="view-gramatica" class="view-section hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+          <h2 class="text-2xl font-extrabold text-[#111827]">Compendio Gramatical de Referencia (A1 – C2)</h2>
+          <p class="text-sm text-gray-600 mt-1">Tablas de consulta rápida con tipografía monoespaciada para declinaciones, verbos irregulares y estructuras avanzadas.</p>
+        </div>
+
+        <!-- Pestañas internas de Gramática -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchGrammarTab('declinacion')" id="gtab-declinacion" class="gtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#111827] text-white transition">1. Artículos y Pronombres (4 Casos)</button>
+          <button onclick="switchGrammarTab('adjetivos')" id="gtab-adjetivos" class="gtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-gray-700 border border-gray-200 hover:border-gray-400 transition">2. Declinación de Adjetivos</button>
+          <button onclick="switchGrammarTab('verbos')" id="gtab-verbos" class="gtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-gray-700 border border-gray-200 hover:border-gray-400 transition">3. Verbos Irregulares Clave</button>
+          <button onclick="switchGrammarTab('preposiciones')" id="gtab-preposiciones" class="gtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-gray-700 border border-gray-200 hover:border-gray-400 transition">4. Preposiciones por Caso</button>
+          <button onclick="switchGrammarTab('c1c2')" id="gtab-c1c2" class="gtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-gray-700 border border-gray-200 hover:border-gray-400 transition">5. Funktionsverbgefüge & Modalpartikeln (C1–C2)</button>
+        </div>
+
+        <div id="grammar-content-box" class="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 overflow-x-auto">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VISTA 5: PROGRESO PERSISTENTE MCER                                  -->
+      <!-- =================================================================== -->
+      <section id="view-progreso" class="view-section hidden space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Rango Actual</span>
+            <p id="prog-rank" class="text-xl font-extrabold text-[#111827] mt-2">Anfänger A1</p>
+            <p id="prog-next-xp" class="text-xs text-gray-500 mt-1 font-mono">0 / 300 XP para A2</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Experiencia Total</span>
+            <p id="prog-xp" class="text-2xl font-extrabold text-[#DC2626] font-mono mt-2">0 XP</p>
+            <p class="text-xs text-gray-500 mt-1">Acumulada en lecciones y práctica</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Módulos Completados</span>
+            <p id="prog-lessons" class="text-2xl font-extrabold text-[#111827] font-mono mt-2">0 / 24</p>
+            <p id="prog-lessons-pct" class="text-xs text-[#10B981] font-bold mt-1">0% del currículo A1–C2</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Vocabulario Dominado</span>
+            <p id="prog-cards" class="text-2xl font-extrabold text-[#10B981] font-mono mt-2">0 / 48</p>
+            <p class="text-xs text-gray-500 mt-1">Tarjetas marcadas como dominadas</p>
+          </div>
+        </div>
+
+        <!-- Barras Individuales A1 a C2 -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-[#111827]">Desglose de Dominio por Nivel MCER</h3>
+              <p class="text-xs text-gray-500">Tu avance se guarda automáticamente en este dispositivo (<code class="font-mono">localStorage</code>).</p>
+            </div>
+            <button onclick="openResetModal()" class="px-4 py-2 rounded-xl border border-red-200 text-[#DC2626] hover:bg-red-50 text-xs font-bold transition self-start">
+              <i class="fa-solid fa-rotate-left mr-1.5"></i> Reiniciar todo el progreso
+            </button>
+          </div>
+          <div id="cefr-bars-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Renderizado dinámicamente -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DETALLADO DE LECCIÓN (TEORÍA + TABLA + VOCAB + TEXTO REAL)      -->
+  <!-- ===================================================================== -->
+  <div id="lesson-modal" class="fixed inset-0 z-50 hidden bg-[#111827]/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-gray-200">
+      <!-- Header Modal -->
+      <div class="bg-[#111827] text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="modal-lvl-badge" class="px-2.5 py-1 rounded-lg bg-[#EAB308] text-gray-900 font-mono font-extrabold text-xs shrink-0">A1.1</span>
+          <h3 id="modal-title" class="font-bold text-base sm:text-lg truncate">Título del Módulo</h3>
+        </div>
+        <button onclick="closeLessonModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Cuerpo Scrolleable -->
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-6 text-sm leading-relaxed text-gray-700">
+        <!-- Renderizado dinámicamente -->
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-6 py-4 bg-[#FAF9F6] border-t border-gray-200 flex items-center justify-between gap-3 shrink-0">
+        <button onclick="closeLessonModal()" class="px-4 py-2.5 rounded-xl font-bold text-gray-600 hover:bg-gray-200 text-xs sm:text-sm transition">
+          Cerrar
+        </button>
+        <button id="modal-complete-btn" onclick="completeActiveLesson()" class="px-6 py-2.5 rounded-xl bg-[#DC2626] hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+          <i class="fa-solid fa-check"></i> Marcar lección como completada (+100 XP)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CONFIRMACIÓN DE REINICIO                                     -->
+  <!-- ===================================================================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-[#111827]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-red-100 text-[#DC2626] flex items-center justify-center text-xl">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-[#111827]">¿Reiniciar todo tu progreso?</h3>
+      <p class="text-sm text-gray-600">Se restablecerán tus XP, racha diaria, las 24 lecciones y las 48 tarjetas dominadas. Esta acción no se puede deshacer.</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl font-bold text-gray-600 hover:bg-gray-100 text-sm">Cancelar</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl font-bold bg-[#DC2626] hover:bg-red-700 text-white text-sm">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT COMPLETO DE LA APLICACIÓN                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATOS CURRICULARES COMPLETOS A1 → C2 (24 MÓDULOS)
+    // =========================================================================
+    const CEFR_META = {
+      A1: { name: 'A1 • Acceso', subtitle: 'Principiante', rankTitle: 'Anfänger A1', desc: 'Saludos, artículos básicos, verbos en presente y supervivencia cotidiana.' },
+      A2: { name: 'A2 • Plataforma', subtitle: 'Elemental', rankTitle: 'Grundstufe A2', desc: 'Acusativo, Dativo, pasado hablado (Perfekt) y verbos modales.' },
+      B1: { name: 'B1 • Umbral', subtitle: 'Intermedio', rankTitle: 'Mittelstufe B1', desc: 'Subordinadas, Präteritum, Konjunktiv II y oraciones de relativo.' },
+      B2: { name: 'B2 • Avanzado', subtitle: 'Intermedio Alto', rankTitle: 'Aufbaustufe B2', desc: 'Voz pasiva, Genitivo, conectores dobles y registro profesional.' },
+      C1: { name: 'C1 • Dominio', subtitle: 'Operativo Eficaz', rankTitle: 'Oberstufe C1', desc: 'Estilo nominal, participios extendidos, Konjunktiv I y partículas modales.' },
+      C2: { name: 'C2 • Maestría', subtitle: 'Nativo / Académico', rankTitle: 'Sprachmeister C2', desc: 'Funktionsverbgefüge, modismos, sintaxis literaria y cultura DACH.' }
+    };
+
+    const LESSONS_DATA = [
+      // --- NIVEL A1 ---
+      {
+        id: 'A1.1', level: 'A1', title: 'Saludos, presentaciones, alfabeto, Umlaute y números',
+        summary: 'Aprende a presentarte, distinguir el trato formal (Sie) del informal (du), pronunciar ä, ö, ü, ß y contar.',
+        grammarHtml: `
+          <p>El alemán distingue entre el trato informal (<strong>du</strong>) y el formal (<strong>Sie</strong>, siempre con mayúscula). Además incluye cuatro caracteres especiales: las diéresis (<em>Umlaute</em>) <strong>ä, ö, ü</strong> y la <em>Eszett</em> <strong>ß</strong> (que suena como una "s" sorda).</p>
+        `,
+        tableHeaders: ['Sonido / Regla', 'Pronunciación', 'Ejemplo en alemán'],
+        tableRows: [
+          ['ei / ai', 'Suena como "ai"', 'heißen (jái-sen) • eins (ains)'],
+          ['ie', 'Suena como "i" larga', 'Sie (zii) • sieben (zíi-ben)'],
+          ['eu / äu', 'Suena como "oi"', 'Deutschland (dóich-lant) • Häuser'],
+          ['ä / ö / ü', 'e abierta / e redondeada / u francesa', 'Mädchen • schön • fünf']
+        ],
+        vocab: [
+          { de: 'Guten Morgen', es: 'Buenos días' },
+          { de: 'Wie heißen Sie?', es: '¿Cómo se llama usted?' },
+          { de: 'Ich komme aus Spanien.', es: 'Vengo de España.' },
+          { de: 'eins, zwei, drei, vier, fünf', es: 'uno, dos, tres, cuatro, cinco' }
+        ],
+        dialogueTitle: 'Diálogo A1.1: Primer encuentro en Berlín',
+        dialogue: [
+          { speaker: 'Anna', de: 'Hallo! Ich bin Anna. Und wie heißt du?', es: '¡Hola! Soy Anna. ¿Y cómo te llamas tú?' },
+          { speaker: 'Mateo', de: 'Hallo Anna! Ich heiße Mateo. Ich komme aus Argentinien. Freut mich!', es: '¡Hola Anna! Me llamo Mateo. Vengo de Argentina. ¡Mucho gusto!' },
+          { speaker: 'Anna', de: 'Freut mich auch, Mateo! Willkommen in Berlin!', es: '¡El gusto es mío, Mateo! ¡Bienvenido a Berlín!' }
+        ]
+      },
+      {
+        id: 'A1.2', level: 'A1', title: 'Artículos definidos/indefinidos (der, die, das, ein, eine)',
+        summary: 'Comprende los tres géneros gramaticales del alemán y sus formas en singular y plural.',
+        grammarHtml: `
+          <p>Todos los sustantivos en alemán <strong>se escriben siempre con mayúscula inicial</strong> y poseen uno de tres géneros: masculino (<strong>der</strong>), femenino (<strong>die</strong>) o neutro (<strong>das</strong>). En plural, el artículo definido es siempre <strong>die</strong> (y no existe artículo indefinido plural).</p>
+        `,
+        tableHeaders: ['Género', 'Definido (el/la)', 'Indefinido (un/una)', 'Negación (ningún)'],
+        tableRows: [
+          ['Masculino', 'der Tisch (la mesa)', 'ein Tisch', 'kein Tisch'],
+          ['Femenino', 'die Lampe (la lámpara)', 'eine Lampe', 'keine Lampe'],
+          ['Neutro', 'das Buch (el libro)', 'ein Buch', 'kein Buch'],
+          ['Plural', 'die Bücher (los libros)', '— Bücher', 'keine Bücher']
+        ],
+        vocab: [
+          { de: 'der Mann / die Frau', es: 'el hombre / la mujer' },
+          { de: 'das Kind / die Kinder', es: 'el niño / los niños' },
+          { de: 'der Apfel / die Äpfel', es: 'la manzana / las manzanas' },
+          { de: 'das Haus / die Häuser', es: 'la casa / las casas' }
+        ],
+        dialogueTitle: 'Diálogo A1.2: En la librería',
+        dialogue: [
+          { speaker: 'Kunde', de: 'Entschuldigung, ist das ein Wörterbuch?', es: 'Disculpe, ¿es esto un diccionario?' },
+          { speaker: 'Verkäuferin', de: 'Nein, das ist kein Wörterbuch. Das ist ein Roman. Die Wörterbücher sind dort links.', es: 'No, eso no es un diccionario. Es una novela. Los diccionarios están allí a la izquierda.' }
+        ]
+      },
+      {
+        id: 'A1.3', level: 'A1', title: 'Verbos esenciales en presente (sein, haben, werden)',
+        summary: 'Domina la conjugación regular en presente y los tres verbos auxiliares fundamentales del alemán.',
+        grammarHtml: `
+          <p>Los verbos regulares añaden a su raíz las terminaciones <strong>-e, -st, -t, -en, -t, -en</strong>. Sin embargo, <strong>sein</strong> (ser/estar), <strong>haben</strong> (tener) y <strong>werden</strong> (llegar a ser / auxiliar de futuro y pasiva) son irregulares y esenciales.</p>
+        `,
+        tableHeaders: ['Pronombre', 'lernen (regular)', 'sein (ser/estar)', 'haben (tener)', 'werden (ser/llegar a)'],
+        tableRows: [
+          ['ich (yo)', 'lerne', 'bin', 'habe', 'werde'],
+          ['du (tú)', 'lernst', 'bist', 'hast', 'wirst'],
+          ['er/sie/es', 'lernt', 'ist', 'hat', 'wird'],
+          ['wir / sie / Sie', 'lernen', 'sind', 'haben', 'werden'],
+          ['ihr (vosotros)', 'lernt', 'seid', 'habt', 'werdet']
+        ],
+        vocab: [
+          { de: 'Ich bin müde.', es: 'Estoy cansado/a.' },
+          { de: 'Hast du Geschwister?', es: '¿Tienes hermanos?' },
+          { de: 'Er wird Arzt.', es: 'Él se va a hacer médico.' },
+          { de: 'Wir wohnen in Hamburg.', es: 'Vivimos en Hamburgo.' }
+        ],
+        dialogueTitle: 'Diálogo A1.3: Hablando de profesión y estudios',
+        dialogue: [
+          { speaker: 'Lukas', de: 'Was machst du beruflich, Sara?', es: '¿A qué te dedicas, Sara?' },
+          { speaker: 'Sara', de: 'Ich bin Studentin. Ich studiere Medizin und werde bald Ärztin. Und du?', es: 'Soy estudiante. Estudio medicina y pronto seré médica. ¿Y tú?' },
+          { speaker: 'Lukas', de: 'Ich arbeite als Informatiker und habe viel Spaß dabei.', es: 'Trabajo como informático y me divierto mucho haciéndolo.' }
+        ]
+      },
+      {
+        id: 'A1.4', level: 'A1', title: 'Vida cotidiana, familia, horas y posición del verbo (V2)',
+        summary: 'Construye oraciones afirmativas e interrogativas respetando la regla de oro de la segunda posición verbal.',
+        grammarHtml: `
+          <p>En toda oración enunciativa principal en alemán, <strong>el verbo conjugado ocupa siempre la segunda posición (V2)</strong>. Si empiezas la frase con una expresión de tiempo, el sujeto pasa detrás del verbo.</p>
+        `,
+        tableHeaders: ['Posición 1', 'Posición 2 (VERBO)', 'Resto de la oración', 'Traducción'],
+        tableRows: [
+          ['Ich', 'stehe', 'um sieben Uhr auf.', 'Me levanto a las siete.'],
+          ['Um sieben Uhr', 'stehe', 'ich auf.', 'A las siete me levanto.'],
+          ['Wann', 'beginnt', 'der Deutschkurs?', '¿Cuándo empieza el curso?'],
+          ['—', 'Trinkst', 'du gern Kaffee?', '¿Te gusta beber café?']
+        ],
+        vocab: [
+          { de: 'die Familie / die Eltern', es: 'la familia / los padres' },
+          { de: 'das Frühstück / das Abendessen', es: 'el desayuno / la cena' },
+          { de: 'Wie spät ist es? Es ist halb acht.', es: '¿Qué hora es? Son las siete y media.' },
+          { de: 'am Montag / am Wochenende', es: 'el lunes / el fin de semana' }
+        ],
+        dialogueTitle: 'Diálogo A1.4: Rutina diaria',
+        dialogue: [
+          { speaker: 'Nina', de: 'Wann frühstückst du normalerweise?', es: '¿Cuándo desayunas normalmente?' },
+          { speaker: 'Paul', de: 'Um halb acht frühstücke ich mit meiner Familie. Danach fahre ich zur Arbeit.', es: 'A las siete y media desayuno con mi familia. Después voy al trabajo.' }
+        ]
+      },
+
+      // --- NIVEL A2 ---
+      {
+        id: 'A2.1', level: 'A2', title: 'Los casos Nominativo y Acusativo',
+        summary: 'Identifica el objeto directo y aplica el cambio masculino (der → den, ein → einen) y las preposiciones de acusativo.',
+        grammarHtml: `
+          <p>El <strong>Acusativo</strong> marca el objeto directo (¿qué o a quién?). En alemán <strong>solo cambia el artículo masculino singular</strong> (<em>der → den</em>, <em>ein → einen</em>, <em>mein → meinen</em>). Además, las preposiciones <strong>durch, für, gegen, ohne, um</strong> exigen siempre acusativo.</p>
+        `,
+        tableHeaders: ['Caso', 'Masculino', 'Femenino', 'Neutro', 'Plural'],
+        tableRows: [
+          ['Nominativo (Sujeto)', 'der / ein', 'die / eine', 'das / ein', 'die / —'],
+          ['Acusativo (Obj. Dir.)', 'den / einen', 'die / eine', 'das / ein', 'die / —'],
+          ['Pronombres Acc.', 'mich, dich, ihn, sie, es', 'uns, euch, sie, Sie', '—', '—']
+        ],
+        vocab: [
+          { de: 'Ich bestelle einen Salat.', es: 'Pido una ensalada. (der Salat → einen)' },
+          { de: 'Das Geschenk ist für meinen Vater.', es: 'El regalo es para mi padre.' },
+          { de: 'Ohne dich gehe ich nicht.', es: 'Sin ti no voy.' },
+          { de: 'Kennst du ihn?', es: '¿Lo conoces a él?' }
+        ],
+        dialogueTitle: 'Diálogo A2.1: En el restaurante',
+        dialogue: [
+          { speaker: 'Kellner', de: 'Guten Abend! Haben Sie schon gewählt?', es: '¡Buenas noches! ¿Ya han elegido?' },
+          { speaker: 'Gast', de: 'Ja, ich nehme den Fisch mit Kartoffeln und einen Apfelsaft, bitte.', es: 'Sí, tomo el pescado con patatas y un zumo de manzana, por favor.' }
+        ]
+      },
+      {
+        id: 'A2.2', level: 'A2', title: 'El caso Dativo y las Wechselpräpositionen',
+        summary: 'Domina el objeto indirecto (dem, der, dem, den+n) y la diferencia entre ubicación estática (Dat) y movimiento (Acc).',
+        grammarHtml: `
+          <p>El <strong>Dativo</strong> responde a <em>Wem?</em> (¿a quién?) o <em>Wo?</em> (¿dónde?). Las preposiciones <strong>aus, bei, mit, nach, seit, von, zu</strong> rigen siempre Dativo. Las 9 <em>Wechselpräpositionen</em> (<strong>in, an, auf, unter, über, vor, hinter, neben, zwischen</strong>) usan <strong>Dativo si hay quietud (Wo?)</strong> y <strong>Acusativo si hay desplazamiento hacia un destino (Wohin?)</strong>.</p>
+        `,
+        tableHeaders: ['Género', 'Art. Dativo', 'Posesivo Dativo', 'Ejemplo estático (Wo? → Dat)'],
+        tableRows: [
+          ['Masculino', 'dem / einem', 'meinem', 'Das Buch liegt auf dem Tisch.'],
+          ['Femenino', 'der / einer', 'meiner', 'Ich bin in der Küche.'],
+          ['Neutro', 'dem / einem', 'meinem', 'Das Kind spielt vor dem Haus.'],
+          ['Plural', 'den (+n)', 'meinen (+n)', 'Ich helfe den Kindern.']
+        ],
+        vocab: [
+          { de: 'Kannst du mir helfen?', es: '¿Puedes ayudarme? (helfen + Dat)' },
+          { de: 'Ich lege das Buch auf den Tisch.', es: 'Pongo el libro sobre la mesa. (Wohin → Acc)' },
+          { de: 'Das Buch liegt auf dem Tisch.', es: 'El libro está sobre la mesa. (Wo → Dat)' },
+          { de: 'Ich fahre mit dem Zug.', es: 'Viajo en tren. (mit + Dat)' }
+        ],
+        dialogueTitle: 'Diálogo A2.2: Buscando las llaves',
+        dialogue: [
+          { speaker: 'Julia', de: 'Wo ist mein Schlüssel? Ich habe ihn auf den Schreibtisch gelegt!', es: '¿Dónde está mi llave? ¡La puse sobre el escritorio!' },
+          { speaker: 'Tom', de: 'Schau mal, er liegt neben der Lampe auf dem Buch.', es: 'Mira, está al lado de la lámpara encima del libro.' }
+        ]
+      },
+      {
+        id: 'A2.3', level: 'A2', title: 'El pasado hablado: Perfekt y verbos separables',
+        summary: 'Relata experiencias pasadas usando haben/sein + Partizip II al final de la oración.',
+        grammarHtml: `
+          <p>En alemán hablado el pasado se expresa con el <strong>Perfekt</strong>: auxiliar <strong>haben</strong> o <strong>sein</strong> conjugado en posición 2, y el <strong>Partizip II</strong> al final. Se usa <em>sein</em> con verbos intransitivos de desplazamiento (<em>gehen, fahren, fliegen</em>) o cambio de estado (<em>aufwachen, sterben</em>).</p>
+        `,
+        tableHeaders: ['Tipo de Verbo', 'Infinitivo', 'Partizip II', 'Oración en Perfekt'],
+        tableRows: [
+          ['Regular', 'machen', 'gemacht', 'Ich habe meine Hausaufgaben gemacht.'],
+          ['Irregular', 'trinken', 'getrunken', 'Wir haben viel Wasser getrunken.'],
+          ['Movimiento (sein)', 'fahren', 'gefahren', 'Er ist nach Wien gefahren.'],
+          ['Separable', 'einkaufen', 'eingekauft', 'Sie hat im Supermarkt eingekauft.']
+        ],
+        vocab: [
+          { de: 'gestern / vorgestern', es: 'ayer / anteayer' },
+          { de: 'letzte Woche / letztes Jahr', es: 'la semana pasada / el año pasado' },
+          { de: 'Ich habe gut geschlafen.', es: 'He dormido bien.' },
+          { de: 'Wann bist du angekommen?', es: '¿Cuándo has llegado?' }
+        ],
+        dialogueTitle: 'Diálogo A2.3: ¿Qué hiciste el fin de semana?',
+        dialogue: [
+          { speaker: 'Elena', de: 'Was hast du am Wochenende gemacht, Jonas?', es: '¿Qué hiciste el fin de semana, Jonas?' },
+          { speaker: 'Jonas', de: 'Am Samstag bin ich mit Freunden in die Berge gefahren. Wir sind gewandert und haben abends zusammen gekocht.', es: 'El sábado fui a las montañas con amigos. Hicimos senderismo y por la noche cocinamos juntos.' }
+        ]
+      },
+      {
+        id: 'A2.4', level: 'A2', title: 'Verbos modales y grados de comparación',
+        summary: 'Expresa habilidad, obligación o permiso con können, müssen, dürfen, sollen, wollen, möchten y compara cualidades.',
+        grammarHtml: `
+          <p>Los <strong>verbos modales</strong> ocupan la posición 2 y envían el verbo principal en <strong>infinitivo sin "zu" al final</strong> de la frase. En singular (<em>ich, er/sie/es</em>) tienen la misma forma y carecen de terminación.</p>
+        `,
+        tableHeaders: ['Modal', 'Significado', 'ich / er / sie / es', 'Comparativo / Superlativo'],
+        tableRows: [
+          ['können', 'poder / saber hacer', 'kann', 'schnell → schneller → am schnellsten'],
+          ['müssen', 'tener que / deber', 'muss', 'gut → besser → am besten'],
+          ['dürfen', 'tener permiso', 'darf', 'viel → mehr → am meisten'],
+          ['wollen / möchten', 'querer / quisiera', 'will / möchte', 'gern → lieber → am liebsten']
+        ],
+        vocab: [
+          { de: 'Hier darf man nicht rauchen.', es: 'Aquí no está permitido fumar.' },
+          { de: 'Ich muss morgen früh aufstehen.', es: 'Tengo que levantarme temprano mañana.' },
+          { de: 'Berlin ist größer als München.', es: 'Berlín es más grande que Múnich.' },
+          { de: 'Am liebsten trinke ich Tee.', es: 'Lo que más me gusta beber es té.' }
+        ],
+        dialogueTitle: 'Diálogo A2.4: Planes de viaje',
+        dialogue: [
+          { speaker: 'Sofia', de: 'Wohin möchtest du im Sommer reisen? Nach Italien oder nach Griechenland?', es: '¿Adónde quisieras viajar en verano? ¿A Italia o a Grecia?' },
+          { speaker: 'Max', de: 'Ich würde lieber nach Griechenland fliegen, weil das Meer dort wärmer ist. Aber zuerst muss ich Urlaub beantragen.', es: 'Preferiría volar a Grecia porque el mar allí es más cálido. Pero primero tengo que pedir vacaciones.' }
+        ]
+      },
+
+      // --- NIVEL B1 ---
+      {
+        id: 'B1.1', level: 'B1', title: 'Oraciones subordinadas (weil, dass, obwohl, wenn, als)',
+        summary: 'Construye argumentos complejos enviando el verbo conjugado al final de la oración subordinada.',
+        grammarHtml: `
+          <p>Las conjunciones subordinantes introducen una <em>Nebensatz</em> donde <strong>el verbo conjugado se desplaza al último lugar</strong>. Si la subordinada inicia la frase completa, actúa como Posición 1 y va seguida inmediatamente por el verbo de la oración principal.</p>
+        `,
+        tableHeaders: ['Conjunción', 'Significado', 'Uso clave', 'Ejemplo'],
+        tableRows: [
+          ['weil', 'porque', 'Causa', 'Ich lerne Deutsch, weil ich es brauche.'],
+          ['dass', 'que', 'Declarativa', 'Ich weiß, dass du recht hast.'],
+          ['obwohl', 'aunque', 'Concesiva', 'Obwohl es regnet, gehen wir raus.'],
+          ['wenn / als', 'cuando / si', 'wenn (presente/repetido) vs. als (1 vez pasado)', 'Als ich Kind war, lebte ich auf dem Land.']
+        ],
+        vocab: [
+          { de: 'Ich freue mich, dass du gekommen bist.', es: 'Me alegra que hayas venido.' },
+          { de: 'Obwohl er müde war, arbeitete er weiter.', es: 'Aunque estaba cansado, siguió trabajando.' },
+          { de: 'Immer wenn ich Zeit habe, lese ich.', es: 'Siempre que tengo tiempo, leo.' },
+          { de: 'Als ich nach Deutschland kam, sprach ich kaum Deutsch.', es: 'Cuando vine a Alemania, apenas hablaba alemán.' }
+        ],
+        dialogueTitle: 'Text B1.1: Opinión sobre el teletrabajo',
+        dialogue: [
+          { speaker: 'Kommentar', de: 'Viele Arbeitnehmer schätzen das Homeoffice, weil sie dadurch viel Pendelzeit sparen. Obwohl der persönliche Kontakt manchmal fehlt, berichten Studien, dass die Produktivität oft steigt.', es: 'Muchos empleados valoran el teletrabajo porque así ahorran mucho tiempo de desplazamiento. Aunque a veces falta el contacto personal, los estudios informan que la productividad a menudo aumenta.' }
+        ]
+      },
+      {
+        id: 'B1.2', level: 'B1', title: 'Präteritum y Plusquamperfekt (Pasado narrativo)',
+        summary: 'Narra historias, noticias y eventos anteriores en el pasado con precisión temporal.',
+        grammarHtml: `
+          <p>El <strong>Präteritum</strong> es el tiempo habitual en textos escritos, literatura y prensa (y en conversación con <em>war, hatte</em> y modales). El <strong>Plusquamperfekt</strong> (<em>war/hatte + Partizip II</em>) expresa una acción anterior a otro momento del pasado.</p>
+        `,
+        tableHeaders: ['Infinitivo', 'Präteritum (er/sie)', 'Plusquamperfekt', 'Significado'],
+        tableRows: [
+          ['sein / haben', 'war / hatte', 'war gewesen / hatte gehabt', 'era / tenía'],
+          ['gehen / kommen', 'ging / kam', 'war gegangen / war gekommen', 'fue / vino'],
+          ['sehen / sprechen', 'sah / sprach', 'hatte gesehen / hatte gesprochen', 'vio / habló'],
+          ['wissen / denken', 'wusste / dachte', 'hatte gewusst / hatte gedacht', 'sabía / pensaba']
+        ],
+        vocab: [
+          { de: 'Nachdem ich gegessen hatte, ging ich spazieren.', es: 'Después de haber comido, salí a pasear.' },
+          { de: 'Der Zug war schon abgefahren, als ich ankam.', es: 'El tren ya había salido cuando llegué.' },
+          { de: 'Es war einmal ein mutiger Reisender.', es: 'Érase una vez un viajero valiente.' },
+          { de: 'Er wusste nicht, was passiert war.', es: 'Él no sabía qué había pasado.' }
+        ],
+        dialogueTitle: 'Relato B1.2: Un malentendido en la estación',
+        dialogue: [
+          { speaker: 'Erzähler', de: 'Als Lukas endlich am Bahnhof ankam, war sein Zug bereits abgefahren. Er hatte seinen Wecker nicht gehört, weil er am Abend zuvor lange gearbeitet hatte.', es: 'Cuando Lukas finalmente llegó a la estación, su tren ya había salido. No había oído su despertador porque la noche anterior había trabajado hasta tarde.' }
+        ]
+      },
+      {
+        id: 'B1.3', level: 'B1', title: 'Konjunktiv II: Hipótesis, deseos y cortesía',
+        summary: 'Formula situaciones irreales, consejos con "sollte" y peticiones educadas con wäre, hätte y würde.',
+        grammarHtml: `
+          <p>El <strong>Konjunktiv II</strong> expresa irrealidad, deseos o cortesía. Se construye con <strong>würde + infinitivo</strong> para la mayoría de verbos, y con formas propias para auxiliares y modales: <strong>wäre</strong> (sería/fuera), <strong>hätte</strong> (tendría/tuviera), <strong>könnte</strong> (podría), <strong>sollte</strong> (debería).</p>
+        `,
+        tableHeaders: ['Indicativo', 'Konjunktiv II (ich/er)', 'Ejemplo de uso'],
+        tableRows: [
+          ['ist (sein)', 'wäre', 'Wenn ich du wäre, würde ich das machen.'],
+          ['hat (haben)', 'hätte', 'Ich hätte gern einen Kaffee.'],
+          ['kann (können)', 'könnte', 'Könnten Sie mir bitte helfen?'],
+          ['soll (sollen)', 'sollte', 'Du solltest mehr Wasser trinken.']
+        ],
+        vocab: [
+          { de: 'Wenn ich im Lotto gewänne, würde ich reisen.', es: 'Si ganara la lotería, viajaría.' },
+          { de: 'Ich wünschte, ich hätte mehr Freizeit.', es: 'Ojalá tuviera más tiempo libre.' },
+          { de: 'Wären Sie so freundlich, das Fenster zu öffnen?', es: '¿Sería tan amable de abrir la ventana?' },
+          { de: 'An deiner Stelle würde ich zusagen.', es: 'En tu lugar, aceptaría.' }
+        ],
+        dialogueTitle: 'Diálogo B1.3: Pidiendo consejo',
+        dialogue: [
+          { speaker: 'Clara', de: 'Ich habe ein Jobangebot in Zürich, aber ich bin unsicher. Was würdest du an meiner Stelle tun?', es: 'Tengo una oferta de trabajo en Zúrich, pero estoy insegura. ¿Qué harías tú en mi lugar?' },
+          { speaker: 'David', de: 'Wenn ich diese Chance hätte, würde ich sie sofort ergreifen! Du könntest dort wertvolle Erfahrungen sammeln.', es: '¡Si tuviera esa oportunidad, la aprovecharía de inmediato! Podrías adquirir experiencias valiosas allí.' }
+        ]
+      },
+      {
+        id: 'B1.4', level: 'B1', title: 'Oraciones de relativo e infinitivo con "zu"',
+        summary: 'Define sustantivos con precisión (der, die, das, denen, dessen) y expresa finalidad con um... zu y ohne... zu.',
+        grammarHtml: `
+          <p>El <strong>pronombre relativo</strong> toma su <strong>género y número del sustantivo antecedente</strong>, pero su <strong>caso</strong> depende de su función dentro de la oración de relativo (donde el verbo va al final).</p>
+        `,
+        tableHeaders: ['Caso del Relativo', 'Masculino', 'Femenino', 'Neutro', 'Plural'],
+        tableRows: [
+          ['Nominativo', 'der', 'die', 'das', 'die'],
+          ['Acusativo', 'den', 'die', 'das', 'die'],
+          ['Dativo', 'dem', 'der', 'dem', 'denen'],
+          ['Genitivo', 'dessen', 'deren', 'dessen', 'deren']
+        ],
+        vocab: [
+          { de: 'Der Mann, der dort steht, ist mein Chef.', es: 'El hombre que está allí es mi jefe.' },
+          { de: 'Die Freunde, denen ich geholfen habe, danken mir.', es: 'Los amigos a quienes ayudé me lo agradecen.' },
+          { de: 'Ich lerne Deutsch, um in Wien zu studieren.', es: 'Estudio alemán para estudiar en Viena.' },
+          { de: 'Er ging weg, ohne ein Wort zu sagen.', es: 'Se marchó sin decir una palabra.' }
+        ],
+        dialogueTitle: 'Texto B1.4: Tecnología y aprendizaje',
+        dialogue: [
+          { speaker: 'Artikel', de: 'Eine App, die interaktive Übungen anbietet, hilft Lernenden, ihre Aussprache zu verbessern, ohne sofort einen teuren Kurs buchen zu müssen.', es: 'Una aplicación que ofrece ejercicios interactivos ayuda a los estudiantes a mejorar su pronunciación sin tener que reservar de inmediato un curso caro.' }
+        ]
+      },
+
+      // --- NIVEL B2 ---
+      {
+        id: 'B2.1', level: 'B2', title: 'Voz Pasiva (Vorgangs- & Zustandspassiv) y sustitutos',
+        summary: 'Diferencia entre el proceso pasivo (werden + Partizip II) y el estado resultante (sein + Partizip II).',
+        grammarHtml: `
+          <p>El <strong>Vorgangspassiv</strong> (<em>werden + Partizip II</em>) enfatiza la acción en desarrollo. El <strong>Zustandspassiv</strong> (<em>sein + Partizip II</em>) describe el estado ya concluido. El agente se introduce con <strong>von</strong> (personas/instituciones) o <strong>durch</strong> (medios/causas).</p>
+        `,
+        tableHeaders: ['Tiempo / Forma', 'Vorgangspassiv (Proceso)', 'Ejemplo'],
+        tableRows: [
+          ['Presente', 'wird + Partizip II', 'Das Haus wird gerade gebaut.'],
+          ['Präteritum', 'wurde + Partizip II', 'Das Gesetz wurde gestern verabschiedet.'],
+          ['Perfekt', 'ist + Partizip II + worden', 'Der Fehler ist schnell behoben worden.'],
+          ['Sustituto (-bar / sich lassen)', 'lässt sich + Infinitiv', 'Das Problem lässt sich leicht lösen. (es solucionable)']
+        ],
+        vocab: [
+          { de: 'Das Geschäft ist seit 18 Uhr geschlossen.', es: 'La tienda está cerrada desde las 18 h. (Zustandspassiv)' },
+          { de: 'Die E-Mail muss noch beantwortet werden.', es: 'El correo aún debe ser respondido.' },
+          { de: 'Dieses Wasser ist trinkbar.', es: 'Esta agua es potable. (Sustituto con -bar)' },
+          { de: 'Der Bericht wurde von der Direktorin unterzeichnet.', es: 'El informe fue firmado por la directora.' }
+        ],
+        dialogueTitle: 'Noticia B2.1: Energías renovables en Alemania',
+        dialogue: [
+          { speaker: 'Nachrichten', de: 'In den letzten Jahren wurden zahlreiche neue Windparks errichtet. Dadurch konnte der Anteil erneuerbarer Energien erheblich gesteigert werden.', es: 'En los últimos años se erigieron numerosos parques eólicos nuevos. Gracias a ello, pudo incrementarse considerablemente la proporción de energías renovables.' }
+        ]
+      },
+      {
+        id: 'B2.2', level: 'B2', title: 'El caso Genitivo y la declinación completa de adjetivos',
+        summary: 'Domina las preposiciones de genitivo (wegen, trotz, während, aufgrund) y las terminaciones de adjetivo.',
+        grammarHtml: `
+          <p>El <strong>Genitivo</strong> expresa posesión o relación entre sustantivos, y es obligatorio tras preposiciones cultas como <strong>wegen</strong> (debido a), <strong>trotz</strong> (a pesar de), <strong>während</strong> (durante), <strong>aufgrund</strong> (a causa de) e <strong>innerhalb</strong> (dentro de).</p>
+        `,
+        tableHeaders: ['Género', 'Art. Genitivo', 'Adj. con Art. Definido (Débil)', 'Adj. con Art. Indefinido (Mixta)'],
+        tableRows: [
+          ['Masculino (Nom)', 'des (+s/es)', 'der gute Wein', 'ein guter Wein'],
+          ['Femenino (Nom)', 'der', 'die frische Luft', 'eine frische Luft'],
+          ['Neutro (Nom)', 'des (+s/es)', 'das neue Gesetz', 'ein neues Gesetz'],
+          ['Plural (Nom/Acc/Dat/Gen)', 'der', 'die / den / der großen Städte', '— große / großen Städte']
+        ],
+        vocab: [
+          { de: 'während des gesamten Jahres', es: 'durante todo el año' },
+          { de: 'aufgrund eines technischen Fehlers', es: 'debido a un fallo técnico' },
+          { de: 'trotz der hohen Kosten', es: 'a pesar de los altos costes' },
+          { de: 'die Meinung des Experten', es: 'la opinión del experto' }
+        ],
+        dialogueTitle: 'Informe B2.2: Clima y transporte',
+        dialogue: [
+          { speaker: 'Ansage', de: 'Sehr geehrte Fahrgäste, aufgrund eines unerwarteten Stellwerkausfalls kommt es auf dieser Strecke leider zu erheblichen Verzögerungen.', es: 'Estimados pasajeros, debido a un fallo inesperado en el puesto de enclavamiento, lamentablemente se producen retrasos considerables en este trayecto.' }
+        ]
+      },
+      {
+        id: 'B2.3', level: 'B2', title: 'Conectores dobles (Zweiteilige Konnektoren)',
+        summary: 'Articula contrastes y correlaciones elegantes con sowohl... als auch, weder... noch y je... desto.',
+        grammarHtml: `
+          <p>Los conectores binarios equilibran dos ideas en la oración. Destaca <strong>je + comparativo (subordinada), desto/umso + comparativo (verbo en pos. 2)</strong> para expresar proporcionalidad.</p>
+        `,
+        tableHeaders: ['Conector Doble', 'Traducción', 'Ejemplo'],
+        tableRows: [
+          ['sowohl ... als auch', 'tanto ... como', 'Sie spricht sowohl Spanisch als auch Deutsch.'],
+          ['nicht nur ... sondern auch', 'no solo ... sino también', 'Er ist nicht nur klug, sondern auch hilfsbereit.'],
+          ['weder ... noch', 'ni ... ni', 'Ich habe weder Zeit noch Lust dazu.'],
+          ['je ... desto / umso', 'cuanto más ... más', 'Je mehr man liest, desto größer wird der Wortschatz.']
+        ],
+        vocab: [
+          { de: 'entweder heute oder morgen', es: 'o bien hoy o bien mañana' },
+          { de: 'zwar teuer, aber lohnenswert', es: 'ciertamente caro, pero vale la pena' },
+          { de: 'einerseits ... andererseits', es: 'por un lado ... por otro lado' },
+          { de: 'Je früher wir anfangen, desto besser.', es: 'Cuanto antes empecemos, mejor.' }
+        ],
+        dialogueTitle: 'Debate B2.3: Inteligencia Artificial en la educación',
+        dialogue: [
+          { speaker: 'Diskussion', de: 'Einerseits bietet künstliche Intelligenz individuelle Lernwege, andererseits birgt sie die Gefahr, dass eigenständiges Denken vernachlässigt wird. Je bewusster wir sie einsetzen, desto sinnvoller wird ihr Nutzen.', es: 'Por un lado, la inteligencia artificial ofrece rutas de aprendizaje individuales; por otro, conlleva el peligro de que se descuide el pensamiento autónomo. Cuanto más conscientemente la usemos, más sensato será su beneficio.' }
+        ]
+      },
+      {
+        id: 'B2.4', level: 'B2', title: 'Alemán profesional y verbos con preposición fija',
+        summary: 'Domina la Rektion der Verben (sich interessieren für, teilnehmen an) y los pronombres adverbiales (darauf, worüber).',
+        grammarHtml: `
+          <p>Muchos verbos alemanes exigen una preposición específica y un caso fijo. Cuando el complemento es una cosa o una oración subordinada, se usa <strong>da(r) + preposición</strong> (<em>darauf, darüber, damit</em>) o <strong>wo(r) + preposición</strong> en preguntas.</p>
+        `,
+        tableHeaders: ['Verbo + Preposición', 'Caso', 'Significado', 'Ejemplo con da(r)-'],
+        tableRows: [
+          ['sich freuen auf / über', 'Acc', 'alegrarse por (futuro / pasado)', 'Ich freue mich sehr darauf!'],
+          ['teilnehmen an', 'Dat', 'participar en', 'Wir nehmen an der Konferenz teil.'],
+          ['abhängen von', 'Dat', 'depender de', 'Es hängt davon ab, wie das Wetter wird.'],
+          ['sich kümmern um', 'Acc', 'ocuparse de', 'Ich kümmere mich sofort darum.']
+        ],
+        vocab: [
+          { de: 'Hiermit bewerbe ich mich um die ausgeschriebene Stelle.', es: 'Por la presente me postulo al puesto anunciado.' },
+          { de: 'Wir bitten um Ihr Verständnis.', es: 'Rogamos su comprensión.' },
+          { de: 'Worüber habt ihr diskutiert?', es: '¿Sobre qué habéis discutido?' },
+          { de: 'Ich bin davon überzeugt, dass...', es: 'Estoy convencido de que...' }
+        ],
+        dialogueTitle: 'Correo Formal B2.4: Negociación con cliente',
+        dialogue: [
+          { speaker: 'E-Mail', de: 'Sehr geehrter Herr Weber, vielen Dank für Ihre Anfrage. Bezugnehmend auf unser gestriges Telefonat übersende ich Ihnen anbei das überarbeitete Angebot. Für Rückfragen stehe ich Ihnen jederzeit gern zur Verfügung.', es: 'Estimado Sr. Weber, muchas gracias por su consulta. En referencia a nuestra llamada telefónica de ayer, le adjunto la oferta revisada. Para cualquier consulta adicional quedo a su entera disposición.' }
+        ]
+      },
+
+      // --- NIVEL C1 ---
+      {
+        id: 'C1.1', level: 'C1', title: 'Nominalización y Estilo Nominal (Nominalstil vs. Verbalstil)',
+        summary: 'Transforma oraciones subordinadas en construcciones nominales compactas propias de textos académicos y jurídicos.',
+        grammarHtml: `
+          <p>El <strong>Nominalstil</strong> condensa la información sustituyendo verbos y conjunciones por sustantivos (frecuentemente terminados en <em>-ung, -nahme, -keit</em> o infinitivos sustantivados) acompañados de preposiciones cultas.</p>
+        `,
+        tableHeaders: ['Verbalstil (Subordinada)', 'Nominalstil (Preposición + Sustantivo)', 'Traducción'],
+        tableRows: [
+          ['Weil die Preise steigen, ...', 'Aufgrund des Preisanstiegs ...', 'Debido al aumento de precios...'],
+          ['Nachdem der Vertrag geprüft wurde, ...', 'Nach Prüfung des Vertrags ...', 'Tras la revisión del contrato...'],
+          ['Obwohl es stark regnete, ...', 'Trotz des starken Regens ...', 'A pesar de la fuerte lluvia...'],
+          ['Damit die Umwelt geschützt wird, ...', 'Zum Schutz der Umwelt ...', 'Para la protección del medio ambiente...']
+        ],
+        vocab: [
+          { de: 'unter Berücksichtigung aller Aspekte', es: 'tomando en consideración todos los aspectos' },
+          { de: 'im Hinblick auf die kommenden Wahlen', es: 'con vistas a las próximas elecciones' },
+          { de: 'zwecks Klärung des Sachverhalts', es: 'a efectos de aclarar los hechos' },
+          { de: 'die Inbetriebnahme der Anlage', es: 'la puesta en marcha de la instalación' }
+        ],
+        dialogueTitle: 'Extracto Académico C1.1: Economía Sostenible',
+        dialogue: [
+          { speaker: 'Fachartikel', de: 'Zur Gewährleistung einer nachhaltigen Stadtentwicklung bedarf es der konsequenten Umsetzung emissionsarmer Verkehrskonzepte sowie der Einbindung lokaler Interessengruppen.', es: 'Para garantizar un desarrollo urbano sostenible se requiere la implementación consecuente de conceptos de transporte de bajas emisiones, así como la integración de los grupos de interés locales.' }
+        ]
+      },
+      {
+        id: 'C1.2', level: 'C1', title: 'Participios extendidos como atributos (Partizipialattribute)',
+        summary: 'Descodifica y redacta atributos complejos situados entre el artículo y el sustantivo.',
+        grammarHtml: `
+          <p>En alemán culto se pueden insertar complementos extensos delante de un participio que funciona como adjetivo: <strong>Artículo + Complementos + Partizip I (-end, activo/simultáneo) o Partizip II (pasivo/concluido) + Sustantivo</strong>.</p>
+        `,
+        tableHeaders: ['Tipo', 'Oración de Relativo', 'Atributo Participial Extendido'],
+        tableRows: [
+          ['Partizip I (Activo)', 'Die Studie, die gestern erschien, ...', 'Die gestern erschienene Studie ... (Pasivo/estado)'],
+          ['Partizip I (Simultáneo)', 'Ein Gesetz, das alle Bürger betrifft, ...', 'Ein alle Bürger betreffendes Gesetz ...'],
+          ['Partizip II (Pasivo)', 'Die von der Regierung beschlossenen Maßnahmen ...', 'Las medidas decididas por el gobierno...']
+        ],
+        vocab: [
+          { de: 'die nicht zu unterschätzende Gefahr', es: 'el peligro que no debe subestimarse (Gerundivo)' },
+          { de: 'ein weltweit anerkanntes Forschungsinstitut', es: 'un instituto de investigación reconocido mundialmente' },
+          { de: 'die daraus resultierenden Konsequenzen', es: 'las consecuencias resultantes de ello' },
+          { de: 'der im Artikel erwähnte Zusammenhang', es: 'la relación mencionada en el artículo' }
+        ],
+        dialogueTitle: 'Prensa C1.2: Investigación científica',
+        dialogue: [
+          { speaker: 'Wissenschaftsteil', de: 'Die von einem internationalen Forscherteam durchgeführte und kürzlich veröffentlichte Langzeitstudie liefert überzeugende Belege für die Wirksamkeit des neuen Verfahrens.', es: 'El estudio a largo plazo llevado a cabo por un equipo internacional de investigadores y publicado recientemente aporta pruebas convincentes de la eficacia del nuevo procedimiento.' }
+        ]
+      },
+      {
+        id: 'C1.3', level: 'C1', title: 'Konjunktiv I y Discurso Indirecto (Indirekte Rede)',
+        summary: 'Reporta declaraciones de terceros en prensa e informes manteniendo neutralidad y distancia.',
+        grammarHtml: `
+          <p>El <strong>Konjunktiv I</strong> se forma sobre la raíz del infinitivo + <strong>-e, -est, -e, -en, -et, -en</strong> (y <em>sei / seien</em> para <em>sein</em>). Se emplea en el periodismo para citar fuentes sin asumir veracidad absoluta. Si coincide con el indicativo, se sustituye por el <strong>Konjunktiv II</strong>.</p>
+        `,
+        tableHeaders: ['Verbo', 'Indicativo (er/sie)', 'Konjunktiv I (er/sie)', 'Sustituto (si coincide)'],
+        tableRows: [
+          ['sein', 'ist', 'sei (Pl: seien)', '—'],
+          ['haben', 'hat', 'habe', 'hätten (Plural)'],
+          ['können', 'kann', 'könne', 'könnten (Plural)'],
+          ['sagen / kommen', 'sagt / kommt', 'sage / komme', 'sagten / kämen (Plural)']
+        ],
+        vocab: [
+          { de: 'Die Ministerin erklärte, die Lage sei unter Kontrolle.', es: 'La ministra declaró que la situación estaba bajo control.' },
+          { de: 'Laut Angaben des Sprechers habe man keine Beweise gefunden.', es: 'Según declaraciones del portavoz, no se habrían encontrado pruebas.' },
+          { de: 'Er behauptete, er wisse nichts davon.', es: 'Afirmó que no sabía nada al respecto.' },
+          { de: 'Es hieß, die Verhandlungen würden fortgesetzt.', es: 'Se dijo que las negociaciones continuarían.' }
+        ],
+        dialogueTitle: 'Boletín de Prensa C1.3: Declaraciones oficiales',
+        dialogue: [
+          { speaker: 'Tagesschau', de: 'Der Wirtschaftsminister betonte, die Reform sei unumgänglich, um die Wettbewerbsfähigkeit langfristig zu sichern. Man habe bereits erste Gespräche mit den Verbänden geführt, die konstruktiv verlaufen seien.', es: 'El ministro de Economía subrayó que la reforma era ineludible para asegurar la competitividad a largo plazo. Ya se habrían mantenido primeras conversaciones con las asociaciones, las cuales habrían transcurrido de forma constructiva.' }
+        ]
+      },
+      {
+        id: 'C1.4', level: 'C1', title: 'Partículas modales (Modalpartikeln) y matices pragmáticos',
+        summary: 'Domina doch, halt, eben, ja, mal, wohl, eigentlich para sonar auténtico e interpretar emociones implícitas.',
+        grammarHtml: `
+          <p>Las <strong>partículas modales</strong> son palabras átonas que van en el centro de la oración (<em>Mittelfeld</em>) y no cambian el significado literal, sino la actitud emocional del hablante (sorpresa, resignación, obviedad o suavización).</p>
+        `,
+        tableHeaders: ['Partícula', 'Matiz Pragmático', 'Ejemplo Auténtico'],
+        tableRows: [
+          ['doch', 'Contradicción amable / algo sabido', 'Das weißt du doch! (¡Pero si eso ya lo sabes!)'],
+          ['ja', 'Sorpresa o acuerdo evidente', 'Du bist ja schon da! (¡Vaya, ya estás aquí!)'],
+          ['halt / eben', 'Resignación / hecho inmutable', 'Das ist halt so. (Es lo que hay / Así son las cosas.)'],
+          ['wohl / mal', 'Suposición / suavizar petición', 'Er wird wohl krank sein. • Schau mal!']
+        ],
+        vocab: [
+          { de: 'Komm doch mal kurz her!', es: '¡Ven un momento para acá! (suavizado)' },
+          { de: 'Was soll ich denn noch machen?', es: '¿Y qué se supone que debo hacer entonces?' },
+          { de: 'Das kann ja wohl nicht wahr sein!', es: '¡Esto no puede ser verdad!' },
+          { de: 'Wie heißt er eigentlich?', es: 'Por cierto, ¿cómo se llama él?' }
+        ],
+        dialogueTitle: 'Conversación Natural C1.4: Entre colegas en Múnich',
+        dialogue: [
+          { speaker: 'Katrin', de: 'Hast du eigentlich schon gehört, dass Markus die Abteilung wechselt?', es: 'Por cierto, ¿ya has oído que Markus cambia de departamento?' },
+          { speaker: 'Stefan', de: 'Ja, das hat er mir gestern schon erzählt. Ist ja auch kein Wunder, er wollte doch schon lange mehr Verantwortung übernehmen.', es: 'Sí, ya me lo contó ayer. Tampoco es de extrañar, al fin y al cabo él quería asumir más responsabilidad desde hace tiempo.' }
+        ]
+      },
+
+      // --- NIVEL C2 ---
+      {
+        id: 'C2.1', level: 'C2', title: 'Funktionsverbgefüge (Estructuras verbo-sustantivo)',
+        summary: 'Domina las colocaciones fijas del registro culto y administrativo alemán que reemplazan verbos simples.',
+        grammarHtml: `
+          <p>Un <strong>Funktionsverbgefüge (FVG)</strong> combina un verbo cuyo significado léxico está debilitado (<em>bringen, stellen, ziehen, nehmen, kommen</em>) con un sustantivo abstracto (con o sin preposición) que aporta la carga semántica.</p>
+        `,
+        tableHeaders: ['Funktionsverbgefüge', 'Verbo Simple Equivalente', 'Traducción'],
+        tableRows: [
+          ['in Betracht ziehen', 'erwägen / überlegen', 'tomar en consideración'],
+          ['zur Verfügung stellen', 'bereitstellen / anbieten', 'poner a disposición'],
+          ['Kritik üben an (+Dat)', 'kritisieren', 'ejercer crítica sobre'],
+          ['eine Entscheidung treffen', 'entscheiden', 'tomar una decisión'],
+          ['in Frage stellen', 'anzweifeln', 'poner en tela de juicio']
+        ],
+        vocab: [
+          { de: 'Die Theorie wurde mehrfach unter Beweis gestellt.', es: 'La teoría fue demostrada en repetidas ocasiones.' },
+          { de: 'Diese Maßnahme tritt am 1. Januar in Kraft.', es: 'Esta medida entra en vigor el 1 de enero.' },
+          { de: 'Er brachte seine Besorgnis zum Ausdruck.', es: 'Expresó su preocupación.' },
+          { de: 'Das steht außer Frage.', es: 'Eso está fuera de toda duda.' }
+        ],
+        dialogueTitle: 'Discurso Institucional C2.1: Comité Ejecutivo',
+        dialogue: [
+          { speaker: 'Vorstand', de: 'Wir müssen sämtliche Risiken in Betracht ziehen, bevor wir eine endgültige Entscheidung treffen. Sobald alle Gutachten vorliegen, werden wir diese dem Gremium zur Verfügung stellen.', es: 'Debemos tomar en consideración todos los riesgos antes de tomar una decisión definitiva. Tan pronto como estén disponibles todos los peritajes, los pondremos a disposición del comité.' }
+        ]
+      },
+      {
+        id: 'C2.2', level: 'C2', title: 'Modismos avanzados, Redewendungen y registros estilísticos',
+        summary: 'Distingue con precisión entre el registro elevado (gehoben), estándar y coloquial (umgangssprachlich) y domina locuciones idiomáticas.',
+        grammarHtml: `
+          <p>El dominio C2 implica adaptar el léxico al interlocutor y comprender expresiones figuradas enraizadas en la historia y cultura germánica sin traducirlas literalmente.</p>
+        `,
+        tableHeaders: ['Expresión Idiomática', 'Significado Figurado', 'Registro'],
+        tableRows: [
+          ['den Nagel auf den Kopf treffen', 'dar en el clavo / acertar plenamente', 'Estándar figurado'],
+          ['ins Schwarze treffen', 'dar en el blanco', 'Estándar figurado'],
+          ['etwas auf die lange Bank schieben', 'dar largas a un asunto / posponer', 'Coloquial culto'],
+          ['mit jemandem unter einer Decke stecken', 'estar compinchado con alguien', 'Coloquial']
+        ],
+        vocab: [
+          { de: 'Das ist ein zweischneidiges Schwert.', es: 'Es un arma de doble filo.' },
+          { de: 'Er redet um den heißen Brei herum.', es: 'Se anda por las ramas (lit. alrededor de la papilla caliente).' },
+          { de: 'jemandem ein Dorn im Auge sein', es: 'ser una espina clavada / molestar mucho a alguien' },
+          { de: 'sich etwas hinter die Ohren schreiben', es: 'grabarse algo a fuego / tomar buena nota' }
+        ],
+        dialogueTitle: 'Ensayo Cultural C2.2: Crítica literaria',
+        dialogue: [
+          { speaker: 'Rezension', de: 'Mit ihrer scharfsinnigen Analyse trifft die Autorin den Nagel auf den Kopf: Wer gesellschaftliche Reformen ständig auf die lange Bank schiebt, riskiert den Verlust des öffentlichen Vertrauens.', es: 'Con su perspicaz análisis, la autora da en el clavo: quien pospone constantemente las reformas sociales arriesga la pérdida de la confianza pública.' }
+        ]
+      },
+      {
+        id: 'C2.3', level: 'C2', title: 'Sintaxis compleja, inversión estilística y cohesión textual',
+        summary: 'Maneja la estructura topológica de la oración alemana (Vorfeld, Mittelfeld, Nachfeld) para lograr énfasis retórico.',
+        grammarHtml: `
+          <p>El modelo de campos topológicos (<em>Feldermodell</em>) permite desplazar elementos al <strong>Vorfeld</strong> (antes del verbo conjugado) para tematizarlos, o al <strong>Nachfeld</strong> (después del paréntesis verbal final) para aligerar oraciones largas o añadir comparaciones.</p>
+        `,
+        tableHeaders: ['Recurso Sintáctico', 'Función Estilística', 'Ejemplo'],
+        tableRows: [
+          ['Tematización en Vorfeld', 'Énfasis retórico inicial', 'Nicht das Ergebnis zählt, sondern der Weg dorthin.'],
+          ['Ausklammerung (Nachfeld)', 'Fluidez en frases largas', 'Er hat mehr erreicht in diesem Jahr als alle seine Vorgänger.'],
+          ['Partizipialsatz sin conjunción', 'Concisión literaria', 'Von Zweifeln geplagt, verließ er den Saal.']
+        ],
+        vocab: [
+          { de: 'Nichtsdestotrotz bleibt festzuhalten, dass...', es: 'No obstante, cabe constatar que...' },
+          { de: 'Insofern erweist sich diese Hypothese als tragfähig.', es: 'En este sentido, esta hipótesis resulta sostenible.' },
+          { de: 'Geschweige denn, dass er sich entschuldigt hätte.', es: 'Y mucho menos que se hubiera disculpado.' },
+          { de: 'Sei es aus Überzeugung, sei es aus Kalkül...', es: 'Ya sea por convicción, ya sea por cálculo...' }
+        ],
+        dialogueTitle: 'Texto Filosófico C2.3: Ética y Lenguaje',
+        dialogue: [
+          { speaker: 'Traktat', de: 'Kaum ein Phänomen prägt das menschliche Weltverhältnis so tiefgreifend wie die Sprache; erst durch sie vermögen wir, das Flüchtige des Augenblicks in dauerhafte Begriffe zu fassen.', es: 'Apenas ningún fenómeno moldea tan profundamente la relación humana con el mundo como el lenguaje; solo a través de él somos capaces de apresar lo fugaz del instante en conceptos duraderos.' }
+        ]
+      },
+      {
+        id: 'C2.4', level: 'C2', title: 'Análisis retórico, ensayo literario y sutilezas DACH',
+        summary: 'Comprende las variantes léxicas de Alemania, Austria y Suiza (DACH) y los recursos estilísticos del alemán superior.',
+        grammarHtml: `
+          <p>El alemán es una lengua pluricéntrica (<strong>D</strong>eutschland, <strong>A</strong>ustria, <strong>CH</strong>-Suiza). En C2 se reconocen variantes regionales cultas (<em>Austriazismen</em> y <em>Helvetismen</em>) así como figuras retóricas como la lítote, el quiasmo y la antítesis.</p>
+        `,
+        tableHeaders: ['Alemania (DE)', 'Austria (AT)', 'Suiza (CH)', 'Significado'],
+        tableRows: [
+          ['Januar / Februar', 'Jänner / Feber', 'Januar / Februar', 'enero / febrero'],
+          ['die Kartoffel / Tomate', 'der Erdapfel / Paradeiser', 'die Kartoffel / Tomate', 'patata / tomate'],
+          ['das Fahrrad', 'das Fahrrad / Rad', 'das Velo', 'bicicleta'],
+          ['der Bürgersteig', 'der Gehsteig', 'das Trottoir', 'acera']
+        ],
+        vocab: [
+          { de: 'nicht unbedeutend (Lítote)', es: 'nada insignificante / muy relevante' },
+          { de: 'die Quintessenz einer Abhandlung', es: 'la quintaesencia de un tratado' },
+          { de: 'im Spannungsfeld zwischen Tradition und Moderne', es: 'en el campo de tensión entre tradición y modernidad' },
+          { de: 'eine unmissverständliche Stellungnahme', es: 'una toma de postura inequívoca' }
+        ],
+        dialogueTitle: 'Ensayo Literario C2.4: Identidad pluricéntrica DACH',
+        dialogue: [
+          { speaker: 'Feuilleton', de: 'Wer in Wien einen „Verlängerten“ bestellt, in Zürich mit dem „Velo“ zur Arbeit fährt und in Hamburg mit einem „Moin“ begrüßt wird, erlebt die faszinierende Vielfalt einer Sprache, deren Reichtum gerade in ihren regionalen Schattierungen liegt.', es: 'Quien pide en Viena un café "Verlängerter", va al trabajo en Zúrich en "Velo" y es saludado en Hamburgo con un "Moin", experimenta la fascinante diversidad de una lengua cuya riqueza reside precisamente en sus matices regionales.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. BANCO DE 48 FLASHCARDS EQUILIBRADAS (8 POR NIVEL A1-C2)
+    // =========================================================================
+    const FLASHCARDS_DATA = [
+      // A1 (8)
+      { id: 1, level: 'A1', gender: 'masc', type: 'Sustantivo', phonetic: '[ˈapfəl]', german: 'der Apfel', spanish: 'la manzana', exampleDe: 'Ich esse jeden Morgen einen Apfel.', exampleEs: 'Como una manzana cada mañana.' },
+      { id: 2, level: 'A1', gender: 'fem', type: 'Sustantivo', phonetic: '[tsaɪ̯t]', german: 'die Zeit', spanish: 'el tiempo', exampleDe: 'Ich habe heute leider keine Zeit.', exampleEs: 'Hoy lamentablemente no tengo tiempo.' },
+      { id: 3, level: 'A1', gender: 'neut', type: 'Sustantivo', phonetic: '[buːx]', german: 'das Buch', spanish: 'el libro', exampleDe: 'Das Buch liegt auf dem Tisch.', exampleEs: 'El libro está sobre la mesa.' },
+      { id: 4, level: 'A1', gender: 'none', type: 'Expresión', phonetic: '[ɛntˈʃʊldɪɡʊŋ]', german: 'Entschuldigung', spanish: 'Disculpe / Perdón', exampleDe: 'Entschuldigung, wo ist der Bahnhof?', exampleEs: 'Disculpe, ¿dónde está la estación?' },
+      { id: 5, level: 'A1', gender: 'masc', type: 'Sustantivo', phonetic: '[tiʃ]', german: 'der Tisch', spanish: 'la mesa', exampleDe: 'Der Tisch ist neu und groß.', exampleEs: 'La mesa es nueva y grande.' },
+      { id: 6, level: 'A1', gender: 'fem', type: 'Sustantivo', phonetic: '[ˈʃpʁaːxə]', german: 'die Sprache', spanish: 'el idioma / la lengua', exampleDe: 'Deutsch ist eine interessante Sprache.', exampleEs: 'El alemán es un idioma interesante.' },
+      { id: 7, level: 'A1', gender: 'neut', type: 'Sustantivo', phonetic: '[ˈvasɐ]', german: 'das Wasser', spanish: 'el agua', exampleDe: 'Ein Glas Wasser, bitte!', exampleEs: '¡Un vaso de agua, por favor!' },
+      { id: 8, level: 'A1', gender: 'none', type: 'Verbo', phonetic: '[ˈʃpʁɛçn̩]', german: 'sprechen', spanish: 'hablar', exampleDe: 'Sprichst du Spanisch und Deutsch?', exampleEs: '¿Hablas español y alemán?' },
+
+      // A2 (8)
+      { id: 9, level: 'A2', gender: 'masc', type: 'Sustantivo', phonetic: '[ˈbaːnhoːf]', german: 'der Bahnhof', spanish: 'la estación de tren', exampleDe: 'Wir treffen uns vor dem Bahnhof.', exampleEs: 'Nos encontramos delante de la estación.' },
+      { id: 10, level: 'A2', gender: 'fem', type: 'Sustantivo', phonetic: '[ˈʁɛçnʊŋ]', german: 'die Rechnung', spanish: 'la cuenta / factura', exampleDe: 'Herr Ober, die Rechnung bitte!', exampleEs: 'Camarero, ¡la cuenta por favor!' },
+      { id: 11, level: 'A2', gender: 'neut', type: 'Sustantivo', phonetic: '[ɡəˈʃɛŋk]', german: 'das Geschenk', spanish: 'el regalo', exampleDe: 'Das Geschenk ist für meine Mutter.', exampleEs: 'El regalo es para mi madre.' },
+      { id: 12, level: 'A2', gender: 'none', type: 'Verbo + Dat', phonetic: '[ˈhɛlfn̩]', german: 'helfen', spanish: 'ayudar', exampleDe: 'Kannst du mir bitte kurz helfen?', exampleEs: '¿Puedes ayudarme un momento, por favor?' },
+      { id: 13, level: 'A2', gender: 'masc', type: 'Sustantivo', phonetic: '[ˈʃlʏsl̩]', german: 'der Schlüssel', spanish: 'la llave', exampleDe: 'Ich finde meinen Schlüssel nicht.', exampleEs: 'No encuentro mi llave.' },
+      { id: 14, level: 'A2', gender: 'fem', type: 'Sustantivo', phonetic: '[ˈaʊ̯sˌbɪldʊŋ]', german: 'die Ausbildung', spanish: 'la formación profesional', exampleDe: 'Er macht eine Ausbildung zum Koch.', exampleEs: 'Él hace una formación como cocinero.' },
+      { id: 15, level: 'A2', gender: 'neut', type: 'Sustantivo', phonetic: '[ˈfʁyːʃtʏk]', german: 'das Frühstück', spanish: 'el desayuno', exampleDe: 'Nach dem Frühstück trinke ich Kaffee.', exampleEs: 'Después del desayuno bebo café.' },
+      { id: 16, level: 'A2', gender: 'none', type: 'Verbo sep.', phonetic: '[ˈaɪ̯nˌkaʊ̯fn̩]', german: 'einkaufen', spanish: 'hacer la compra', exampleDe: 'Gestern habe ich im Supermarkt eingekauft.', exampleEs: 'Ayer hice la compra en el supermercado.' },
+
+      // B1 (8)
+      { id: 17, level: 'B1', gender: 'fem', type: 'Sustantivo', phonetic: '[ɛɐ̯ˈfaːʁʊŋ]', german: 'die Erfahrung', spanish: 'la experiencia', exampleDe: 'Sie hat viel Erfahrung im Ausland gesammelt.', exampleEs: 'Ella ha acumulado mucha experiencia en el extranjero.' },
+      { id: 18, level: 'B1', gender: 'masc', type: 'Sustantivo', phonetic: '[ɛɐ̯ˈfɔlk]', german: 'der Erfolg', spanish: 'el éxito', exampleDe: 'Wir wünschen Ihnen viel Erfolg bei der Prüfung!', exampleEs: '¡Le deseamos mucho éxito en el examen!' },
+      { id: 19, level: 'B1', gender: 'neut', type: 'Sustantivo', phonetic: '[ˈʔɛʁɡeːpnɪs]', german: 'das Ergebnis', spanish: 'el resultado', exampleDe: 'Das Ergebnis der Umfrage war überraschend.', exampleEs: 'El resultado de la encuesta fue sorprendente.' },
+      { id: 20, level: 'B1', gender: 'none', type: 'Conjunción', phonetic: '[ɔpˈvoːl]', german: 'obwohl', spanish: 'aunque', exampleDe: 'Obwohl es regnete, gingen wir spazieren.', exampleEs: 'Aunque llovía, salimos a pasear.' },
+      { id: 21, level: 'B1', gender: 'fem', type: 'Sustantivo', phonetic: '[ˈʔʊmˌvɛlt]', german: 'die Umwelt', spanish: 'el medio ambiente', exampleDe: 'Wir müssen unsere Umwelt besser schützen.', exampleEs: 'Debemos proteger mejor nuestro medio ambiente.' },
+      { id: 22, level: 'B1', gender: 'masc', type: 'Sustantivo', phonetic: '[ˈnaːxˌtaɪ̯l]', german: 'der Nachteil', spanish: 'la desventaja', exampleDe: 'Jede Lösung hat Vor- und Nachteile.', exampleEs: 'Cada solución tiene ventajas y desventajas.' },
+      { id: 23, level: 'B1', gender: 'none', type: 'Verbo refl.', phonetic: '[zɪç ɛɐ̯ˈʔɪnɐn]', german: 'sich erinnern an', spanish: 'acordarse de', exampleDe: 'Ich erinnere mich gern an unsere Reise.', exampleEs: 'Me acuerdo con cariño de nuestro viaje.' },
+      { id: 24, level: 'B1', gender: 'neut', type: 'Sustantivo', phonetic: '[fɛɐ̯ˈhɛltnɪs]', german: 'das Verhältnis', spanish: 'la relación / proporción', exampleDe: 'Sie hat ein gutes Verhältnis zu ihren Kollegen.', exampleEs: 'Ella tiene una buena relación con sus colegas.' },
+
+      // B2 (8)
+      { id: 25, level: 'B2', gender: 'fem', type: 'Sustantivo', phonetic: '[foˈʁaʊ̯sˌzɛtsʊŋ]', german: 'die Voraussetzung', spanish: 'el requisito / condición', exampleDe: 'Gute Sprachkenntnisse sind eine wichtige Voraussetzung.', exampleEs: 'Buenos conocimientos de idiomas son un requisito importante.' },
+      { id: 26, level: 'B2', gender: 'masc', type: 'Sustantivo', phonetic: '[tsuˈzamənˌhaŋ]', german: 'der Zusammenhang', spanish: 'el contexto / relación', exampleDe: 'In diesem Zusammenhang muss man betonen, dass...', exampleEs: 'En este contexto hay que subrayar que...' },
+      { id: 27, level: 'B2', gender: 'neut', type: 'Sustantivo', phonetic: '[ˈɡlaɪ̯çɡəˌvɪçt]', german: 'das Gleichgewicht', spanish: 'el equilibrio', exampleDe: 'Das ökologische Gleichgewicht ist gefährdet.', exampleEs: 'El equilibrio ecológico está en peligro.' },
+      { id: 28, level: 'B2', gender: 'none', type: 'Verbo', phonetic: '[bəˈʁʏkzɪçtɪɡn̩]', german: 'berücksichtigen', spanish: 'tener en cuenta / considerar', exampleDe: 'Alle Faktoren müssen sorgfältig berücksichtigt werden.', exampleEs: 'Todos los factores deben tenerse en cuenta cuidadosamente.' },
+      { id: 29, level: 'B2', gender: 'fem', type: 'Sustantivo', phonetic: '[ˈnaːxˌhaltɪçkaɪ̯t]', german: 'die Nachhaltigkeit', spanish: 'la sostenibilidad', exampleDe: 'Nachhaltigkeit spielt in der Wirtschaft eine zentrale Rolle.', exampleEs: 'La sostenibilidad juega un papel central en la economía.' },
+      { id: 30, level: 'B2', gender: 'masc', type: 'Sustantivo', phonetic: '[ˈviːdɐˌʃpʁʊx]', german: 'der Widerspruch', spanish: 'la contradicción / objeción', exampleDe: 'Diese Aussage steht im Widerspruch zu den Fakten.', exampleEs: 'Esta afirmación está en contradicción con los hechos.' },
+      { id: 31, level: 'B2', gender: 'none', type: 'Preposición Gen', phonetic: '[ˈaʊ̯fɡʁʊnt]', german: 'aufgrund (+Gen)', spanish: 'debido a / a causa de', exampleDe: 'Aufgrund des Streiks fielen viele Züge aus.', exampleEs: 'Debido a la huelga se cancelaron muchos trenes.' },
+      { id: 32, level: 'B2', gender: 'neut', type: 'Sustantivo', phonetic: '[ˈʔaʊ̯sˌmaːs]', german: 'das Ausmaß', spanish: 'la magnitud / alcance', exampleDe: 'Das volle Ausmaß des Schadens ist noch unklar.', exampleEs: 'La magnitud total del daño aún no está clara.' },
+
+      // C1 (8)
+      { id: 33, level: 'C1', gender: 'fem', type: 'Sustantivo', phonetic: '[ˈɡəvɛːɐ̯ˌlaɪ̯stʊŋ]', german: 'die Gewährleistung', spanish: 'la garantía / aseguramiento', exampleDe: 'Zur Gewährleistung der Qualität erfolgen regelmäßige Kontrollen.', exampleEs: 'Para garantizar la calidad se realizan controles periódicos.' },
+      { id: 34, level: 'C1', gender: 'masc', type: 'Sustantivo', phonetic: '[ˈzaxfɛɐ̯ˌhalt]', german: 'der Sachverhalt', spanish: 'los hechos / estado de cosas', exampleDe: 'Der Sachverhalt wurde ausführlich dokumentiert.', exampleEs: 'Los hechos fueron documentados exhaustivamente.' },
+      { id: 35, level: 'C1', gender: 'neut', type: 'Sustantivo', phonetic: '[ˈʔaɪ̯nˌfɛɐ̯ʃtɛntnɪs]', german: 'das Einverständnis', spanish: 'el consentimiento / acuerdo', exampleDe: 'Ohne Ihr schriftliches Einverständnis geschieht nichts.', exampleEs: 'Sin su consentimiento por escrito no ocurre nada.' },
+      { id: 36, level: 'C1', gender: 'none', type: 'Adjetivo', phonetic: '[ˈʊnʔʊmˌɡɛŋlɪç]', german: 'unumgänglich', spanish: 'ineludible / inevitable', exampleDe: 'Strukturelle Reformen scheinen inzwischen unumgänglich.', exampleEs: 'Las reformas estructurales parecen ya ineludibles.' },
+      { id: 37, level: 'C1', gender: 'fem', type: 'Sustantivo', phonetic: '[ˈʔaʊ̯sˌvɪʁkʊŋ]', german: 'die Auswirkung', spanish: 'la repercusión / impacto', exampleDe: 'Die langfristigen Auswirkungen sind kaum absehbar.', exampleEs: 'Las repercusiones a largo plazo son apenas previsibles.' },
+      { id: 38, level: 'C1', gender: 'masc', type: 'Sustantivo', phonetic: '[ˈʃtɛlənˌveːɐ̯t]', german: 'der Stellenwert', spanish: 'la importancia / valor relativo', exampleDe: 'Bildung besitzt in dieser Gesellschaft einen hohen Stellenwert.', exampleEs: 'La educación posee un alto valor en esta sociedad.' },
+      { id: 39, level: 'C1', gender: 'none', type: 'Verbo', phonetic: '[bəˈdʏʁfn̩]', german: 'bedürfen (+Gen)', spanish: 'requerir / necesitar', exampleDe: 'Dieser Vorschlag bedarf keiner weiteren Erklärung.', exampleEs: 'Esta propuesta no requiere ninguna explicación adicional.' },
+      { id: 40, level: 'C1', gender: 'neut', type: 'Sustantivo', phonetic: '[ˈʔʊmˌfɛlt]', german: 'das Umfeld', spanish: 'el entorno / círculo', exampleDe: 'Im beruflichen Umfeld ist Verlässlichkeit entscheidend.', exampleEs: 'En el entorno profesional la fiabilidad es decisiva.' },
+
+      // C2 (8)
+      { id: 41, level: 'C2', gender: 'none', type: 'FVG (C2)', phonetic: '[ɪn bəˈtʁaxt ˈtsiːən]', german: 'in Betracht ziehen', spanish: 'tomar en consideración', exampleDe: 'Man sollte auch unkonventionelle Lösungen in Betracht ziehen.', exampleEs: 'Deberían tomarse en consideración también soluciones poco convencionales.' },
+      { id: 42, level: 'C2', gender: 'fem', type: 'Sustantivo', phonetic: '[ˈtʁaːkˌfɛːɪçkaɪ̯t]', german: 'die Tragfähigkeit', spanish: 'solidez / viabilidad', exampleDe: 'Die Tragfähigkeit dieses Arguments überzeugt selbst Skeptiker.', exampleEs: 'La solidez de este argumento convence incluso a los escépticos.' },
+      { id: 43, level: 'C2', gender: 'masc', type: 'Sustantivo', phonetic: '[ˈpaʁaˌdɪɡmənˌvɛksl̩]', german: 'der Paradigmenwechsel', spanish: 'el cambio de paradigma', exampleDe: 'Die Digitalisierung markiert einen historischen Paradigmenwechsel.', exampleEs: 'La digitalización marca un cambio de paradigma histórico.' },
+      { id: 44, level: 'C2', gender: 'neut', type: 'Sustantivo', phonetic: '[ˈʃpanʊŋsˌfɛlt]', german: 'das Spannungsfeld', spanish: 'el campo de tensión / conflicto', exampleDe: 'Die Politik agiert im Spannungsfeld zwischen Ökonomie und Ökologie.', exampleEs: 'La política actúa en el campo de tensión entre economía y ecología.' },
+      { id: 45, level: 'C2', gender: 'none', type: 'Conector C2', phonetic: '[ˈnɪçtsdɛstoˌtʁɔts]', german: 'nichtsdestotrotz', spanish: 'no obstante / sin embargo', exampleDe: 'Die Hürden sind hoch; nichtsdestotrotz halten wir am Ziel fest.', exampleEs: 'Los obstáculos son altos; no obstante, nos mantenemos firmes en el objetivo.' },
+      { id: 46, level: 'C2', gender: 'fem', type: 'Sustantivo', phonetic: '[ˈɡʁaːtˌvandəʁʊŋ]', german: 'die Gratwanderung', spanish: 'equilibrio delicado / caminar por la cuerda floja', exampleDe: 'Diplomatische Verhandlungen sind oft eine Gratwanderung.', exampleEs: 'Las negociaciones diplomáticas son a menudo un equilibrio delicado.' },
+      { id: 47, level: 'C2', gender: 'none', type: 'Adjetivo', phonetic: '[ˈʊnʔanˌfɛçtbaːɐ̯]', german: 'unanfechtbar', spanish: 'irrefutable / inobjetable', exampleDe: 'Seine Beweisführung erwies sich als absolut unanfechtbar.', exampleEs: 'Su argumentación probatoria resultó ser absolutamente irrefutable.' },
+      { id: 48, level: 'C2', gender: 'masc', type: 'Sustantivo', phonetic: '[ˈʔaɪ̯nˌklaŋ]', german: 'der Einklang', spanish: 'la armonía / consonancia', exampleDe: 'Im Einklang mit der Natur zu leben, erfordert Umdenken.', exampleEs: 'Vivir en armonía con la naturaleza requiere un cambio de mentalidad.' }
+    ];
+
+    // =========================================================================
+    // 3. BANCO DE EJERCICIOS POR NIVEL (QUIZ, ARTÍCULOS, LÜCKENTEXT, EXAMEN)
+    // =========================================================================
+    const QUIZ_BANK = [
+      { level: 'A1', q: '¿Qué forma de "sein" corresponde a "wir"?', opts: ['bin', 'seid', 'sind', 'ist'], ans: 2, exp: 'Para "wir" (nosotros) el verbo "sein" se conjuga como "sind" (wir sind).' },
+      { level: 'A1', q: '¿Cuál es el artículo definido para todos los sustantivos en PLURAL?', opts: ['der', 'das', 'die', 'den'], ans: 2, exp: 'En Nominativo y Acusativo plural, todos los sustantivos alemanes llevan el artículo "die".' },
+      { level: 'A2', q: 'Completa en Acusativo: "Ich trinke jeden Morgen ___ Kaffee." (der Kaffee)', opts: ['ein', 'einen', 'einem', 'einer'], ans: 1, exp: '"Kaffee" es masculino y actúa como objeto directo (Acusativo), por lo que "ein" cambia a "einen".' },
+      { level: 'A2', q: 'Elige el caso correcto: "Das Bild hängt an ___ Wand." (die Wand - estático)', opts: ['die', 'der', 'den', 'dem'], ans: 1, exp: '"an" es Wechselpräposition. Como indica posición estática (Wo?), rige Dativo femenino: die → der.' },
+      { level: 'B1', q: 'Orden correcto con conjunción subordinante: "Er sagt, dass..."', opts: ['er hat keine Zeit.', 'er keine Zeit hat.', 'hat er keine Zeit.', 'keine Zeit er hat.'], ans: 1, exp: 'La conjunción "dass" envía el verbo conjugado ("hat") al final de la oración subordinada.' },
+      { level: 'B1', q: 'Konjunktiv II: "Wenn ich mehr Zeit ___, würde ich ein Buch schreiben."', opts: ['habe', 'hatte', 'hätte', 'wäre'], ans: 2, exp: 'El Konjunktiv II de "haben" (tuviera) es "hätte".' },
+      { level: 'B2', q: 'Preposición con Genitivo: "___ des schlechten Wetters fand das Konzert statt."', opts: ['Wegen', 'Trotz', 'Mit', 'Ohne'], ans: 1, exp: 'Por sentido ("a pesar del mal tiempo tuvo lugar el concierto"), la preposición de genitivo correcta es "Trotz".' },
+      { level: 'B2', q: 'Voz pasiva en pasado: "Das neue Museum ___ letztes Jahr eröffnet."', opts: ['wird', 'wurde', 'worden', 'war'], ans: 1, exp: 'El Vorgangspassiv en Präteritum se forma con "wurde" + Partizip II ("eröffnet").' },
+      { level: 'C1', q: 'Konjunktiv I (Discurso indirecto): "Die Sprecherin betonte, die Lage ___ stabil."', opts: ['ist', 'war', 'sei', 'wäre'], ans: 2, exp: 'En el discurso indirecto periodístico se emplea el Konjunktiv I de "sein": "sei".' },
+      { level: 'C1', q: 'Transformación al Nominalstil: "Weil die Kosten steigen" → "Aufgrund ___"', opts: ['der Kostenanstieg', 'des Kostenanstiegs', 'dem Kostenanstieg', 'den Kostenanstieg'], ans: 1, exp: '"Aufgrund" rige Genitivo masculino ("der Anstieg" → "des Kostenanstiegs").' },
+      { level: 'C2', q: 'Funktionsverbgefüge: "¿Qué verbo completa: etwas in Betracht ___?"', opts: ['stellen', 'ziehen', 'nehmen', 'bringen'], ans: 1, exp: 'La colocación fija correcta es "etwas in Betracht ziehen" (tomar algo en consideración).' },
+      { level: 'C2', q: '¿Qué significa la expresión idiomática "den Nagel auf den Kopf treffen"?', opts: ['Cometer un grave error', 'Acertar plenamente / dar en el clavo', 'Posponer una tarea difícil', 'Hablar sin rodeos'], ans: 1, exp: '"Den Nagel auf den Kopf treffen" equivale a "dar en el clavo" o acertar con total exactitud.' }
+    ];
+
+    const ARTICLES_BANK = [
+      { level: 'A1', word: 'Mädchen', es: 'la chica', art: 'das', rule: 'Todos los sustantivos terminados en el diminutivo -chen son neutros (das).' },
+      { level: 'A1', word: 'Montag', es: 'el lunes', art: 'der', rule: 'Los días de la semana, meses y estaciones del año son masculinos (der).' },
+      { level: 'A2', word: 'Zeitung', es: 'el periódico', art: 'die', rule: 'Todos los sustantivos terminados en -ung son femeninos (die).' },
+      { level: 'A2', word: 'Zentrum', es: 'el centro', art: 'das', rule: 'Los sustantivos de origen latino terminados en -um son neutros (das).' },
+      { level: 'B1', word: 'Freiheit', es: 'la libertad', art: 'die', rule: 'Todos los sustantivos con los sufijos -heit o -keit son femeninos (die).' },
+      { level: 'B1', word: 'Lehrer', es: 'el profesor', art: 'der', rule: 'Las profesiones masculinas terminadas en -er llevan el artículo "der".' },
+      { level: 'B2', word: 'Universität', es: 'la universidad', art: 'die', rule: 'Los sustantivos terminados en -tät son siempre femeninos (die).' },
+      { level: 'B2', word: 'Gleichgewicht', es: 'el equilibrio', art: 'das', rule: 'Muchos sustantivos colectivos con el prefijo Ge- son neutros (das).' },
+      { level: 'C1', word: 'Sachverhalt', es: 'los hechos / asunto', art: 'der', rule: 'Sustantivos derivados de raíces verbales sin sufijo (der Halt → der Sachverhalt) suelen ser masculinos.' },
+      { level: 'C2', word: 'Paradigmenwechsel', es: 'cambio de paradigma', art: 'der', rule: 'En palabras compuestas manda siempre el último elemento: der Wechsel → der Paradigmenwechsel.' }
+    ];
+
+    const FILL_BANK = [
+      { level: 'A1', before: 'Hallo! Wie ', after: ' du?', es: '¡Hola! ¿Cómo te llamas?', ans: 'heißt', hint: 'Verbo heißen (llamarse) conjugado para "du" con Eszett (ß).' },
+      { level: 'A2', before: 'Ich fahre jeden Tag mit ', after: ' Bus. (der Bus - Dativo)', es: 'Viajo todos los días en autobús.', ans: 'dem', hint: 'La preposición "mit" rige Dativo masculino (der → dem).' },
+      { level: 'B1', before: 'Ich ', after: ' gern ein Glas Wasser. (Konjunktiv II de haben)', es: 'Me gustaría un vaso de agua.', ans: 'hätte', hint: 'Forma de cortesía de haben con diéresis (ä).' },
+      { level: 'B2', before: 'Trotz ', after: ' starken Regens gingen wir spazieren. (der Regen - Gen)', es: 'A pesar de la fuerte lluvia salimos a pasear.', ans: 'des', hint: '"Trotz" rige Genitivo masculino (der → des).' },
+      { level: 'C1', before: 'Dieser Vorschlag ', after: ' keiner weiteren Erklärung. (bedürfen)', es: 'Esta propuesta no requiere ninguna explicación adicional.', ans: 'bedarf', hint: '3ª persona singular en presente de "bedürfen" (irregular: ich/er bedarf).' },
+      { level: 'C2', before: 'Die Maßnahme tritt ab sofort in ', after: '. (FVG: entrar en vigor)', es: 'La medida entra en vigor de inmediato.', ans: 'Kraft', hint: 'Sustantivo en mayúscula de la expresión fija "in Kraft treten".' }
+    ];
+
+    // =========================================================================
+    // 4. ESTADO DE LA APLICACIÓN Y LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'deutschmeister_total_a1_c2_v1';
+
+    let state = {
+      xp: 0,
+      streak: 1,
+      lastDate: new Date().toDateString(),
+      completedLessons: [],
+      masteredCards: [],
+      activeTab: 'ruta',
+      selectedLevelFilter: 'ALL',
+      activeModalLessonId: null,
+      // Flashcards
+      fcFilter: 'ALL',
+      filteredCards: [...FLASHCARDS_DATA],
+      fcIndex: 0,
+      fcFlipped: false,
+      // Práctica
+      practiceLevel: 'ALL',
+      practiceMode: 'quiz',
+      quizIdx: 0,
+      quizAnswered: false,
+      artIdx: 0,
+      artAnswered: false,
+      fillIdx: 0,
+      fillAnswered: false,
+      // Simulacro Oficial
+      examQuestions: [],
+      examCurrent: 0,
+      examScore: 0,
+      examTimerSec: 180,
+      examInterval: null,
+      examFinished: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.xp = parsed.xp || 0;
+          state.streak = parsed.streak || 1;
+          state.completedLessons = parsed.completedLessons || [];
+          state.masteredCards = parsed.masteredCards || [];
+
+          const today = new Date().toDateString();
+          const yesterday = new Date(Date.now() - 86400000).toDateString();
+          if (parsed.lastDate === yesterday) {
+            state.streak += 1;
+          } else if (parsed.lastDate !== today) {
+            state.streak = 1;
+          }
+          state.lastDate = today;
+          saveState();
+        } else {
+          saveState();
+        }
+      } catch (err) {
+        console.error('Error leyendo localStorage:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          lastDate: state.lastDate,
+          completedLessons: state.completedLessons,
+          masteredCards: state.masteredCards
+        }));
+        refreshGlobalStatsUI();
+      } catch (err) {
+        console.error('Error guardando en localStorage:', err);
+      }
+    }
+
+    function grantXP(amount, reason) {
+      state.xp += amount;
+      saveState();
+      showToast(`+${amount} XP • ${reason}`, 'gold');
+    }
+
+    // =========================================================================
+    // 5. AUDIO NATIVO (WEB SPEECH API CON de-DE Y FEEDBACK VISUAL)
+    // =========================================================================
+    let speechSupported = ('speechSynthesis' in window);
+
+    function initSpeechCheck() {
+      const badgeText = document.getElementById('audio-status-text');
+      if (!speechSupported) {
+        badgeText.textContent = 'Audio no soportado en este navegador';
+        return;
+      }
+      const checkVoices = () => {
+        const voices = window.speechSynthesis.getVoices();
+        const deVoice = voices.find(v => v.lang.includes('de-DE')) || voices.find(v => v.lang.startsWith('de'));
+        if (deVoice) {
+          badgeText.textContent = `Voz: ${deVoice.name.slice(0, 22)}`;
+        } else {
+          badgeText.textContent = 'Síntesis de-DE lista';
+        }
+      };
+      checkVoices();
+      window.speechSynthesis.onvoiceschanged = checkVoices;
+    }
+
+    function speakGerman(text, rate = 1.0, btnEl = null) {
+      if (!speechSupported) {
+        showToast('Tu navegador no tiene síntesis de voz instalada.', 'error');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.speaking-active').forEach(el => el.classList.remove('speaking-active'));
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'de-DE';
+      utterance.rate = rate;
+
+      const voices = window.speechSynthesis.getVoices();
+      const deVoice = voices.find(v => v.lang.includes('de-DE')) || voices.find(v => v.lang.startsWith('de'));
+      if (deVoice) utterance.voice = deVoice;
+
+      if (btnEl) {
+        btnEl.classList.add('speaking-active');
+        utterance.onend = () => btnEl.classList.remove('speaking-active');
+        utterance.onerror = () => btnEl.classList.remove('speaking-active');
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // =========================================================================
+    // 6. RANGO, ESTADÍSTICAS GLOBALES Y NAVEGACIÓN
+    // =========================================================================
+    function getRankInfo(xp) {
+      if (xp >= 2200) return { code: 'C2', title: 'Sprachmeister C2', next: null };
+      if (xp >= 1650) return { code: 'C1', title: 'Oberstufe C1', next: 2200 };
+      if (xp >= 1150) return { code: 'B2', title: 'Aufbaustufe B2', next: 1650 };
+      if (xp >= 700)  return { code: 'B1', title: 'Mittelstufe B1', next: 1150 };
+      if (xp >= 300)  return { code: 'A2', title: 'Grundstufe A2', next: 700 };
+      return { code: 'A1', title: 'Anfänger A1', next: 300 };
+    }
+
+    function refreshGlobalStatsUI() {
+      const rank = getRankInfo(state.xp);
+      const totalLessons = LESSONS_DATA.length; // 24
+      const doneCount = state.completedLessons.length;
+      const pct = Math.round((doneCount / totalLessons) * 100);
+
+      // Sidebar Desktop
+      document.getElementById('sidebar-rank').textContent = rank.title;
+      document.getElementById('sidebar-streak').textContent = `${state.streak} ${state.streak === 1 ? 'día' : 'días'}`;
+      document.getElementById('sidebar-xp').textContent = `${state.xp} XP`;
+      document.getElementById('sidebar-pct').textContent = `${pct}%`;
+      document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
+
+      // Header Móvil
+      document.getElementById('mobile-rank').textContent = rank.code;
+      document.getElementById('mobile-xp').textContent = state.xp;
+      document.getElementById('mobile-streak').textContent = `${state.streak}d`;
+
+      // Hero Ruta
+      document.getElementById('hero-pct').textContent = `${pct}%`;
+      document.getElementById('hero-progress-bar').style.width = `${pct}%`;
+      document.getElementById('hero-lessons-count').textContent = `${doneCount} / ${totalLessons} lecciones`;
+      document.getElementById('hero-xp-badge').textContent = `${state.xp} XP`;
+
+      // Vista Progreso
+      document.getElementById('prog-rank').textContent = rank.title;
+      document.getElementById('prog-next-xp').textContent = rank.next
+        ? `${state.xp} / ${rank.next} XP para el siguiente rango`
+        : '¡Has alcanzado el rango máximo C2!';
+      document.getElementById('prog-xp').textContent = `${state.xp} XP`;
+      document.getElementById('prog-lessons').textContent = `${doneCount} / ${totalLessons}`;
+      document.getElementById('prog-lessons-pct').textContent = `${pct}% del currículo A1–C2`;
+      document.getElementById('prog-cards').textContent = `${state.masteredCards.length} / ${FLASHCARDS_DATA.length}`;
+    }
+
+    function switchTab(tab) {
+      if (state.examInterval) clearInterval(state.examInterval);
+      state.activeTab = tab;
+
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+
+      // Sidebar activo
+      document.querySelectorAll('.side-nav-btn').forEach(btn => {
+        btn.className = 'side-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-white transition';
+      });
+      const activeSide = document.getElementById(`side-tab-${tab}`);
+      if (activeSide) {
+        activeSide.className = 'side-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-[#DC2626] text-white shadow-md transition';
+      }
+
+      // Móvil activo
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        btn.className = 'mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-gray-300 bg-gray-800';
+      });
+      const activeMob = document.getElementById(`mob-tab-${tab}`);
+      if (activeMob) {
+        activeMob.className = 'mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-[#DC2626] text-white';
+      }
+
+      if (tab === 'progreso') renderProgressBars();
+      if (tab === 'practica') renderPracticeWorkspace();
+      if (tab === 'gramatica') switchGrammarTab('declinacion');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        gold: 'bg-[#111827] text-[#EAB308] border-[#EAB308]/40',
+        error: 'bg-[#DC2626] text-white border-red-400',
+        info: 'bg-gray-900 text-white border-gray-700'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 ${styles[type] || styles.info}`;
+      el.innerHTML = `<i class="fa-solid fa-sparkles"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 7. RUTA CURRICULAR A1 → C2 Y MODAL DE LECCIÓN
+    // =========================================================================
+    function renderCEFRSelector() {
+      const container = document.getElementById('cefr-selector-grid');
+      const levels = ['ALL', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+      container.innerHTML = levels.map(lvl => {
+        const isSelected = state.selectedLevelFilter === lvl;
+        if (lvl === 'ALL') {
+          return `
+            <button onclick="selectCEFRLevel('ALL')" class="p-3 rounded-2xl border-2 text-left transition ${isSelected ? 'border-[#DC2626] bg-[#111827] text-white shadow-md' : 'border-gray-200 bg-white hover:border-gray-400 text-[#111827]'}">
+              <span class="text-xs font-mono font-bold block ${isSelected ? 'text-[#EAB308]' : 'text-gray-400'}">A1–C2</span>
+              <span class="font-extrabold text-sm block mt-0.5">Todos (24)</span>
+            </button>
+          `;
+        }
+        const lvlLessons = LESSONS_DATA.filter(l => l.level === lvl);
+        const done = lvlLessons.filter(l => state.completedLessons.includes(l.id)).length;
+        const isComplete = done === lvlLessons.length;
+
+        return `
+          <button onclick="selectCEFRLevel('${lvl}')" class="p-3 rounded-2xl border-2 text-left transition ${isSelected ? 'border-[#DC2626] bg-[#111827] text-white shadow-md' : 'border-gray-200 bg-white hover:border-gray-400 text-[#111827]'}">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-extrabold text-sm ${isSelected ? 'text-[#EAB308]' : 'text-[#DC2626]'}">${lvl}</span>
+              <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded ${isComplete ? 'bg-[#10B981] text-white' : (isSelected ? 'bg-white/10 text-gray-200' : 'bg-gray-100 text-gray-600')}">${done}/4</span>
+            </div>
+            <span class="text-xs font-semibold block mt-1 truncate ${isSelected ? 'text-gray-300' : 'text-gray-500'}">${CEFR_META[lvl].subtitle}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCEFRLevel(lvl) {
+      state.selectedLevelFilter = lvl;
+      renderCEFRSelector();
+
+      const titleEl = document.getElementById('current-level-title');
+      const descEl = document.getElementById('current-level-desc');
+      if (lvl === 'ALL') {
+        titleEl.textContent = 'Todos los Niveles (A1 – C2)';
+        descEl.textContent = 'Explora los 24 módulos progresivos desde principiante absoluto hasta dominio literario y académico.';
+      } else {
+        titleEl.textContent = `${CEFR_META[lvl].name} (${CEFR_META[lvl].subtitle})`;
+        descEl.textContent = CEFR_META[lvl].desc;
+      }
+      renderLessonsGrid();
+    }
+
+    function renderLessonsGrid() {
+      const grid = document.getElementById('lessons-grid');
+      const list = state.selectedLevelFilter === 'ALL'
+        ? LESSONS_DATA
+        : LESSONS_DATA.filter(l => l.level === state.selectedLevelFilter);
+
+      const levelStyles = {
+        A1: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        A2: 'bg-teal-100 text-teal-900 border-teal-300',
+        B1: 'bg-amber-100 text-amber-900 border-amber-300',
+        B2: 'bg-orange-100 text-orange-900 border-orange-300',
+        C1: 'bg-red-100 text-red-900 border-red-300',
+        C2: 'bg-[#111827] text-[#EAB308] border-gray-700'
+      };
+
+      grid.innerHTML = list.map(lesson => {
+        const isDone = state.completedLessons.includes(lesson.id);
+        return `
+          <article class="bg-white rounded-2xl border ${isDone ? 'border-[#10B981] ring-1 ring-emerald-100' : 'border-gray-200'} p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-extrabold border ${levelStyles[lesson.level]}">${lesson.id}</span>
+                ${isDone
+                  ? `<span class="text-xs font-extrabold text-[#10B981] flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Completada</span>`
+                  : `<span class="text-xs font-mono font-semibold text-gray-400">+100 XP</span>`
+                }
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#111827] group-hover:text-[#DC2626] transition leading-snug">${lesson.title}</h3>
+              <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">${lesson.summary}</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+              <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-headphones mr-1 text-[#DC2626]"></i> Audio + Texto</span>
+              <button onclick="openLessonModal('${lesson.id}')" class="px-4 py-2 rounded-xl ${isDone ? 'bg-gray-100 text-gray-800 hover:bg-gray-200' : 'bg-[#111827] text-white hover:bg-[#DC2626]'} text-xs font-bold transition flex items-center gap-1.5">
+                ${isDone ? 'Repasar módulo' : 'Abrir lección'} <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openLessonModal(lessonId) {
+      const lesson = LESSONS_DATA.find(l => l.id === lessonId);
+      if (!lesson) return;
+      state.activeModalLessonId = lessonId;
+
+      document.getElementById('modal-lvl-badge').textContent = lesson.id;
+      document.getElementById('modal-title').textContent = lesson.title;
+
+      const tableRowsHtml = lesson.tableRows.map(row => `
+        <tr class="border-b border-gray-100 hover:bg-gray-50">
+          ${row.map((cell, idx) => `<td class="py-2.5 px-3 ${idx === 0 ? 'font-bold text-[#111827]' : 'font-mono text-xs text-gray-700'}">${cell}</td>`).join('')}
+        </tr>
+      `).join('');
+
+      const vocabHtml = lesson.vocab.map(v => `
+        <div class="p-3 rounded-xl bg-[#FAF9F6] border border-gray-200 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-[#111827] text-sm">${v.de}</p>
+            <p class="text-xs text-gray-500">${v.es}</p>
+          </div>
+          <button onclick="speakGerman('${v.de.replace(/'/g, "\\'")}', 0.95, this)" class="w-9 h-9 rounded-xl bg-[#DC2626] hover:bg-red-700 text-white flex items-center justify-center shrink-0 transition" title="Escuchar pronunciación">
+            <i class="fa-solid fa-volume-high text-xs"></i>
+          </button>
+        </div>
+      `).join('');
+
+      const dialogueHtml = lesson.dialogue.map((line, idx) => `
+        <div class="p-3.5 rounded-2xl bg-white border border-gray-200 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#DC2626]">${line.speaker}</span>
+            <button onclick="speakGerman('${line.de.replace(/'/g, "\\'")}', 0.95, this)" class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-[#111827] hover:text-white text-xs font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-volume-high"></i> Oír
+            </button>
+          </div>
+          <p class="font-semibold text-[#111827] text-sm leading-relaxed">${line.de}</p>
+          <p id="dlg-trans-${idx}" class="hidden text-xs text-gray-500 italic pt-1 border-t border-gray-100">${line.es}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-6">
+          <!-- Explicación -->
+          <div class="bg-amber-50/70 border-l-4 border-[#EAB308] p-4 rounded-r-2xl text-gray-800">
+            ${lesson.grammarHtml}
+          </div>
+
+          <!-- Tabla de Estructuras -->
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-2.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-table text-[#111827]"></i> Estructuras Clave
+            </h4>
+            <div class="overflow-x-auto border border-gray-200 rounded-2xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-[#111827] text-white">
+                  <tr>${lesson.tableHeaders.map(h => `<th class="py-2.5 px-3 font-bold">${h}</th>`).join('')}</tr>
+                </thead>
+                <tbody>${tableRowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Vocabulario Esencial -->
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-2.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-volume-high text-[#DC2626]"></i> Expresiones Esenciales con Audio
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${vocabHtml}</div>
+          </div>
+
+          <!-- Texto o Diálogo Real -->
+          <div class="bg-[#FAF9F6] p-4 rounded-2xl border border-gray-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
+                <i class="fa-solid fa-book-open-reader text-[#EAB308] mr-1"></i> ${lesson.dialogueTitle}
+              </h4>
+              <button onclick="toggleDialogueTranslations(${lesson.dialogue.length})" class="text-xs font-bold text-[#DC2626] hover:underline">
+                Mostrar / Ocultar traducción
+              </button>
+            </div>
+            <div class="space-y-2.5">${dialogueHtml}</div>
+          </div>
+        </div>
+      `;
+
+      const isDone = state.completedLessons.includes(lessonId);
+      const btn = document.getElementById('modal-complete-btn');
+      if (isDone) {
+        btn.innerHTML = `<i class="fa-solid fa-circle-check"></i> Lección completada`;
+        btn.className = 'px-6 py-2.5 rounded-xl bg-[#10B981] text-white font-bold text-xs sm:text-sm flex items-center gap-2 cursor-default';
+      } else {
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> Marcar lección como completada (+100 XP)`;
+        btn.className = 'px-6 py-2.5 rounded-xl bg-[#DC2626] hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2';
+      }
+
+      document.getElementById('lesson-modal').classList.remove('hidden');
+    }
+
+    function toggleDialogueTranslations(count) {
+      for (let i = 0; i < count; i++) {
+        const el = document.getElementById(`dlg-trans-${i}`);
+        if (el) el.classList.toggle('hidden');
+      }
+    }
+
+    function closeLessonModal() {
+      document.getElementById('lesson-modal').classList.add('hidden');
+      if (speechSupported) window.speechSynthesis.cancel();
+    }
+
+    function completeActiveLesson() {
+      const id = state.activeModalLessonId;
+      if (!id || state.completedLessons.includes(id)) return;
+      state.completedLessons.push(id);
+      grantXP(100, `Módulo ${id} completado`);
+      renderCEFRSelector();
+      renderLessonsGrid();
+      openLessonModal(id);
+    }
+
+    // =========================================================================
+    // 8. FLASHCARDS 3D INTERACTIVAS (48 TARJETAS CON COLOR POR GÉNERO)
+    // =========================================================================
+    function filterFlashcards() {
+      const lvl = document.getElementById('fc-level-filter').value;
+      state.fcFilter = lvl;
+      state.filteredCards = lvl === 'ALL'
+        ? [...FLASHCARDS_DATA]
+        : FLASHCARDS_DATA.filter(c => c.level === lvl);
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = state.filteredCards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.filteredCards[i], state.filteredCards[j]] = [state.filteredCards[j], state.filteredCards[i]];
+      }
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderFlashcard();
+      showToast('Mazo mezclado aleatoriamente', 'info');
+    }
+
+    function renderFlashcard() {
+      const card = state.filteredCards[state.fcIndex];
+      if (!card) return;
+
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.remove('rotate-y-180');
+      state.fcFlipped = false;
+
+      document.getElementById('fc-counter').textContent = `Tarjeta ${state.fcIndex + 1} de ${state.filteredCards.length}`;
+      document.getElementById('fc-badge-level').textContent = card.level;
+      document.getElementById('fc-word-type').textContent = `${card.type} • ${card.phonetic}`;
+
+      // Coloreado por género: azul (der), rojo (die), verde (das)
+      const wordEl = document.getElementById('fc-german-word');
+      const genderLabel = document.getElementById('fc-gender-label');
+
+      if (card.gender === 'masc') {
+        wordEl.className = 'text-3xl sm:text-5xl font-extrabold tracking-tight text-blue-600';
+        genderLabel.className = 'inline-block text-xs font-extrabold uppercase tracking-widest px-3 py-0.5 rounded-full bg-blue-50 text-blue-700';
+        genderLabel.textContent = 'Masculino (der)';
+      } else if (card.gender === 'fem') {
+        wordEl.className = 'text-3xl sm:text-5xl font-extrabold tracking-tight text-[#DC2626]';
+        genderLabel.className = 'inline-block text-xs font-extrabold uppercase tracking-widest px-3 py-0.5 rounded-full bg-red-50 text-[#DC2626]';
+        genderLabel.textContent = 'Femenino (die)';
+      } else if (card.gender === 'neut') {
+        wordEl.className = 'text-3xl sm:text-5xl font-extrabold tracking-tight text-[#10B981]';
+        genderLabel.className = 'inline-block text-xs font-extrabold uppercase tracking-widest px-3 py-0.5 rounded-full bg-emerald-50 text-[#10B981]';
+        genderLabel.textContent = 'Neutro (das)';
+      } else {
+        wordEl.className = 'text-3xl sm:text-5xl font-extrabold tracking-tight text-[#111827]';
+        genderLabel.className = 'inline-block text-xs font-extrabold uppercase tracking-widest px-3 py-0.5 rounded-full bg-gray-100 text-gray-700';
+        genderLabel.textContent = card.type;
+      }
+
+      wordEl.textContent = card.german;
+      document.getElementById('fc-spanish-word').textContent = card.spanish;
+      document.getElementById('fc-example-de').textContent = card.exampleDe;
+      document.getElementById('fc-example-es').textContent = card.exampleEs;
+
+      const isMastered = state.masteredCards.includes(card.id);
+      const statusPill = document.getElementById('fc-status-pill');
+      if (isMastered) {
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900';
+        statusPill.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Dominada`;
+      } else {
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900';
+        statusPill.innerHTML = `<i class="fa-solid fa-hourglass-half mr-1"></i> Aún aprendiendo`;
+      }
+    }
+
+    function flipCard() {
+      const inner = document.getElementById('flashcard-inner');
+      state.fcFlipped = !state.fcFlipped;
+      inner.classList.toggle('rotate-y-180', state.fcFlipped);
+    }
+
+    function nextFlashcard() {
+      state.fcIndex = (state.fcIndex + 1) % state.filteredCards.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      state.fcIndex = (state.fcIndex - 1 + state.filteredCards.length) % state.filteredCards.length;
+      renderFlashcard();
+    }
+
+    function speakCurrentFlashcard(rate, btnEl) {
+      const card = state.filteredCards[state.fcIndex];
+      if (card) speakGerman(card.german, rate, btnEl);
+    }
+
+    function speakCurrentFlashcardExample(btnEl) {
+      const card = state.filteredCards[state.fcIndex];
+      if (card) speakGerman(card.exampleDe, 0.95, btnEl);
+    }
+
+    function setCardMastery(mastered) {
+      const card = state.filteredCards[state.fcIndex];
+      if (!card) return;
+      const idx = state.masteredCards.indexOf(card.id);
+      if (mastered && idx === -1) {
+        state.masteredCards.push(card.id);
+        grantXP(15, `Tarjeta "${card.german}" dominada`);
+      } else if (!mastered && idx !== -1) {
+        state.masteredCards.splice(idx, 1);
+        saveState();
+        showToast('Marcada para seguir repasando', 'info');
+      }
+      renderFlashcard();
+    }
+
+    // =========================================================================
+    // 9. LABORATORIO DE PRÁCTICA Y SIMULACRO OFICIAL (4 MODOS)
+    // =========================================================================
+    function onPracticeLevelChange() {
+      state.practiceLevel = document.getElementById('practice-level-select').value;
+      state.quizIdx = 0;
+      state.artIdx = 0;
+      state.fillIdx = 0;
+      renderPracticeWorkspace();
+    }
+
+    function setPracticeMode(mode) {
+      if (state.examInterval) clearInterval(state.examInterval);
+      state.practiceMode = mode;
+      ['quiz', 'articles', 'fill', 'exam'].forEach(m => {
+        const el = document.getElementById(`pmode-${m}`);
+        if (m === mode) {
+          el.classList.remove('border-gray-200');
+          el.classList.add('border-[#DC2626]', 'shadow-md');
+        } else {
+          el.classList.remove('border-[#DC2626]', 'shadow-md');
+          el.classList.add('border-gray-200');
+        }
+      });
+      renderPracticeWorkspace();
+    }
+
+    function getFilteredBank(bank) {
+      if (state.practiceLevel === 'ALL') return bank;
+      const filtered = bank.filter(item => item.level === state.practiceLevel);
+      return filtered.length > 0 ? filtered : bank;
+    }
+
+    function renderPracticeWorkspace() {
+      const box = document.getElementById('practice-workspace');
+      if (state.practiceMode === 'quiz') renderQuizMode(box);
+      else if (state.practiceMode === 'articles') renderArticlesMode(box);
+      else if (state.practiceMode === 'fill') renderFillMode(box);
+      else renderExamIntro(box);
+    }
+
+    // --- MODO 1: Quiz Gramatical ---
+    function renderQuizMode(box) {
+      const bank = getFilteredBank(QUIZ_BANK);
+      const item = bank[state.quizIdx % bank.length];
+      state.quizAnswered = false;
+
+      box.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-[#111827] text-[#EAB308] font-mono text-xs font-bold">Nivel ${item.level}</span>
+            <span class="text-xs font-mono text-gray-400">Pregunta ${(state.quizIdx % bank.length) + 1} de ${bank.length}</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#111827]">${item.q}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${item.opts.map((opt, idx) => `
+              <button onclick="answerQuiz(${idx})" class="qopt-btn text-left p-4 rounded-2xl border-2 border-gray-200 hover:border-[#111827] font-semibold text-sm text-[#111827] transition flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-gray-100 font-mono text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-exp-box" class="hidden p-4 rounded-2xl text-sm"></div>
+          <div class="flex justify-end">
+            <button onclick="state.quizIdx++; renderQuizMode(document.getElementById('practice-workspace'))" class="px-5 py-2.5 rounded-xl bg-[#111827] hover:bg-gray-800 text-white font-bold text-xs sm:text-sm transition">
+              Siguiente pregunta <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(chosenIdx) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      const bank = getFilteredBank(QUIZ_BANK);
+      const item = bank[state.quizIdx % bank.length];
+      const btns = document.querySelectorAll('.qopt-btn');
+      const expBox = document.getElementById('quiz-exp-box');
+      const ok = chosenIdx === item.ans;
+
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) {
+          b.classList.remove('border-gray-200');
+          b.classList.add('border-[#10B981]', 'bg-emerald-50', 'text-emerald-950');
+        } else if (i === chosenIdx && !ok) {
+          b.classList.remove('border-gray-200');
+          b.classList.add('border-[#DC2626]', 'bg-red-50', 'text-red-950');
+        }
+      });
+
+      expBox.classList.remove('hidden');
+      if (ok) {
+        expBox.className = 'p-4 rounded-2xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-950';
+        expBox.innerHTML = `<strong><i class="fa-solid fa-circle-check text-[#10B981] mr-1"></i> ¡Correcto!</strong> ${item.exp}`;
+        grantXP(20, 'Quiz gramatical acertado');
+      } else {
+        expBox.className = 'p-4 rounded-2xl text-sm bg-red-50 border border-red-200 text-red-950';
+        expBox.innerHTML = `<strong><i class="fa-solid fa-circle-xmark text-[#DC2626] mr-1"></i> Incorrecto.</strong> ${item.exp}`;
+      }
+    }
+
+    // --- MODO 2: Entrenador der/die/das ---
+    function renderArticlesMode(box) {
+      const bank = getFilteredBank(ARTICLES_BANK);
+      const item = bank[state.artIdx % bank.length];
+      state.artAnswered = false;
+
+      box.innerHTML = `
+        <div class="text-center space-y-6">
+          <div class="flex items-center justify-between text-xs font-mono text-gray-400">
+            <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-bold">Nivel ${item.level}</span>
+            <button onclick="speakGerman('${item.word}', 0.95, this)" class="text-[#DC2626] font-bold hover:underline flex items-center gap-1">
+              <i class="fa-solid fa-volume-high"></i> Escuchar sustantivo
+            </button>
+          </div>
+          <div class="py-3">
+            <p class="text-xs uppercase tracking-wider text-gray-400 font-bold mb-1">Selecciona el artículo nominativo</p>
+            <h3 class="text-3xl sm:text-5xl font-extrabold text-[#111827]">___ ${item.word}</h3>
+            <p class="text-sm text-gray-500 mt-2">(${item.es})</p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+            <button onclick="answerArticle('der')" class="py-4 rounded-2xl border-2 border-blue-200 bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-900 font-extrabold text-xl transition">der</button>
+            <button onclick="answerArticle('die')" class="py-4 rounded-2xl border-2 border-red-200 bg-red-50 hover:bg-[#DC2626] hover:text-white text-[#DC2626] font-extrabold text-xl transition">die</button>
+            <button onclick="answerArticle('das')" class="py-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50 hover:bg-[#10B981] hover:text-white text-emerald-900 font-extrabold text-xl transition">das</button>
+          </div>
+          <div id="art-exp-box" class="hidden p-4 rounded-2xl text-sm text-left"></div>
+          <div class="flex justify-end">
+            <button onclick="state.artIdx++; renderArticlesMode(document.getElementById('practice-workspace'))" class="px-5 py-2.5 rounded-xl bg-[#111827] hover:bg-gray-800 text-white font-bold text-xs sm:text-sm transition">
+              Siguiente sustantivo <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerArticle(choice) {
+      if (state.artAnswered) return;
+      state.artAnswered = true;
+      const bank = getFilteredBank(ARTICLES_BANK);
+      const item = bank[state.artIdx % bank.length];
+      const expBox = document.getElementById('art-exp-box');
+      const ok = choice === item.art;
+
+      speakGerman(`${item.art} ${item.word}`);
+      expBox.classList.remove('hidden');
+      if (ok) {
+        expBox.className = 'p-4 rounded-2xl text-sm text-left bg-emerald-50 border border-emerald-200 text-emerald-950';
+        expBox.innerHTML = `<strong>¡Exacto! Es <u>${item.art} ${item.word}</u>.</strong><br>${item.rule}`;
+        grantXP(15, `Artículo acertado: ${item.art} ${item.word}`);
+      } else {
+        expBox.className = 'p-4 rounded-2xl text-sm text-left bg-red-50 border border-red-200 text-red-950';
+        expBox.innerHTML = `<strong>Incorrecto. La forma correcta es <u>${item.art} ${item.word}</u>.</strong><br>${item.rule}`;
+      }
+    }
+
+    // --- MODO 3: Lückentext con teclado rápido ä, ö, ü, ß, Ä, Ö, Ü ---
+    function renderFillMode(box) {
+      const bank = getFilteredBank(FILL_BANK);
+      const item = bank[state.fillIdx % bank.length];
+      state.fillAnswered = false;
+
+      box.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-[#111827] text-[#EAB308] font-mono text-xs font-bold">Nivel ${item.level}</span>
+            <span class="text-xs font-mono text-gray-400">Lückentext ${(state.fillIdx % bank.length) + 1} de ${bank.length}</span>
+          </div>
+          <div class="bg-[#FAF9F6] p-6 rounded-2xl border border-gray-200 space-y-4">
+            <p class="text-xs font-semibold text-gray-500">Traducción: "${item.es}"</p>
+            <div class="text-lg sm:text-2xl font-extrabold text-[#111827] flex flex-wrap items-center gap-2">
+              <span>${item.before}</span>
+              <input type="text" id="lucken-input" autocomplete="off" placeholder="..." class="w-36 px-3 py-1.5 rounded-xl border-2 border-gray-400 focus:border-[#DC2626] focus:outline-none text-center font-mono text-[#DC2626] bg-white" onkeydown="if(event.key==='Enter') checkLucken()" />
+              <span>${item.after}</span>
+            </div>
+            <!-- Teclado rápido de caracteres alemanes -->
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <span class="text-xs text-gray-400 mr-1">Teclado DE:</span>
+              ${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(ch => `
+                <button type="button" onclick="appendGermanChar('${ch}')" class="w-8 h-8 rounded-lg bg-white border border-gray-300 hover:bg-[#EAB308] hover:text-gray-900 font-mono font-bold text-sm transition">${ch}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div id="lucken-exp-box" class="hidden p-4 rounded-2xl text-sm"></div>
+          <div class="flex items-center justify-between">
+            <button onclick="checkLucken()" class="px-6 py-2.5 rounded-xl bg-[#DC2626] hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-md transition">
+              Comprobar respuesta
+            </button>
+            <button onclick="state.fillIdx++; renderFillMode(document.getElementById('practice-workspace'))" class="px-5 py-2.5 rounded-xl bg-[#111827] hover:bg-gray-800 text-white font-bold text-xs sm:text-sm transition">
+              Siguiente <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function appendGermanChar(ch) {
+      const inp = document.getElementById('lucken-input');
+      if (!inp) return;
+      inp.value += ch;
+      inp.focus();
+    }
+
+    function checkLucken() {
+      if (state.fillAnswered) return;
+      const inp = document.getElementById('lucken-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      state.fillAnswered = true;
+
+      const bank = getFilteredBank(FILL_BANK);
+      const item = bank[state.fillIdx % bank.length];
+      const expBox = document.getElementById('lucken-exp-box');
+      // Validación flexible (insensible a mayúsculas/minúsculas)
+      const ok = val.toLowerCase() === item.ans.toLowerCase();
+
+      expBox.classList.remove('hidden');
+      if (ok) {
+        inp.classList.add('border-[#10B981]', 'bg-emerald-50', 'text-emerald-800');
+        expBox.className = 'p-4 rounded-2xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-950';
+        expBox.innerHTML = `<strong>¡Excelente!</strong> ${item.hint}`;
+        grantXP(25, 'Lückentext completado');
+      } else {
+        inp.classList.add('border-[#DC2626]', 'bg-red-50');
+        expBox.className = 'p-4 rounded-2xl text-sm bg-red-50 border border-red-200 text-red-950';
+        expBox.innerHTML = `<strong>Respuesta esperada: <u>${item.ans}</u>.</strong> ${item.hint}`;
+      }
+    }
+
+    // --- MODO 4: Simulacro Oficial Goethe / Telc / TestDaF ---
+    function renderExamIntro(box) {
+      const lvlLabel = state.practiceLevel === 'ALL' ? 'Global (A1–C2)' : `Nivel ${state.practiceLevel}`;
+      box.innerHTML = `
+        <div class="text-center space-y-5 py-4">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-[#10B981] flex items-center justify-center text-2xl mx-auto">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <div class="space-y-2 max-w-lg mx-auto">
+            <h3 class="text-2xl font-extrabold text-[#111827]">Simulacro Oficial Goethe / Telc / TestDaF</h3>
+            <p class="text-sm text-gray-600">
+              Evaluación cronometrada (<strong>3 minutos</strong>) de 6 preguntas clave correspondientes a <strong>${lvlLabel}</strong>. Al finalizar obtendrás tu calificación oficial estimada y una bonificación de <strong>+150 XP</strong> si superas el 60%.
+            </p>
+          </div>
+          <button onclick="startOfficialExam()" class="px-8 py-3.5 rounded-2xl bg-[#111827] hover:bg-[#DC2626] text-white font-extrabold text-sm shadow-lg transition inline-flex items-center gap-2">
+            <i class="fa-solid fa-play text-[#EAB308]"></i> Comenzar Simulacro Oficial
+          </button>
+        </div>
+      `;
+    }
+
+    function startOfficialExam() {
+      const pool = getFilteredBank(QUIZ_BANK);
+      // Tomar hasta 6 preguntas mezcladas
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+      state.examQuestions = shuffled;
+      state.examCurrent = 0;
+      state.examScore = 0;
+      state.examTimerSec = 180;
+      state.examFinished = false;
+
+      if (state.examInterval) clearInterval(state.examInterval);
+      state.examInterval = setInterval(() => {
+        state.examTimerSec--;
+        const timerEl = document.getElementById('exam-timer-display');
+        if (timerEl) {
+          const m = Math.floor(state.examTimerSec / 60);
+          const s = String(state.examTimerSec % 60).padStart(2, '0');
+          timerEl.textContent = `${m}:${s}`;
+        }
+        if (state.examTimerSec <= 0) {
+          finishOfficialExam();
+        }
+      }, 1000);
+
+      renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      const box = document.getElementById('practice-workspace');
+      const q = state.examQuestions[state.examCurrent];
+      const m = Math.floor(state.examTimerSec / 60);
+      const s = String(state.examTimerSec % 60).padStart(2, '0');
+
+      box.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-gray-500">
+              Pregunta ${state.examCurrent + 1} de ${state.examQuestions.length} • Nivel ${q.level}
+            </span>
+            <span class="px-3 py-1 rounded-xl bg-red-50 text-[#DC2626] font-mono font-bold text-sm flex items-center gap-1.5">
+              <i class="fa-regular fa-clock"></i> <span id="exam-timer-display">${m}:${s}</span>
+            </span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#111827]">${q.q}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.opts.map((opt, i) => `
+              <button onclick="submitExamAnswer(${i})" class="text-left p-4 rounded-2xl border-2 border-gray-200 hover:border-[#111827] hover:bg-gray-50 font-semibold text-sm text-[#111827] transition flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-gray-100 font-mono text-xs font-bold flex items-center justify-center">${String.fromCharCode(65 + i)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function submitExamAnswer(chosenIdx) {
+      const q = state.examQuestions[state.examCurrent];
+      if (chosenIdx === q.ans) state.examScore++;
+      state.examCurrent++;
+      if (state.examCurrent >= state.examQuestions.length) {
+        finishOfficialExam();
+      } else {
+        renderExamQuestion();
+      }
+    }
+
+    function finishOfficialExam() {
+      if (state.examInterval) clearInterval(state.examInterval);
+      const box = document.getElementById('practice-workspace');
+      const total = state.examQuestions.length;
+      const pct = Math.round((state.examScore / total) * 100);
+      const passed = pct >= 60;
+
+      let gradeText = 'Nicht bestanden (No aprobado)';
+      if (pct >= 90) gradeText = 'Sehr gut (Sobresaliente • 1,0)';
+      else if (pct >= 80) gradeText = 'Gut (Notable • 2,0)';
+      else if (pct >= 70) gradeText = 'Befriedigend (Bien • 3,0)';
+      else if (pct >= 60) gradeText = 'Ausreichend (Aprobado • 4,0)';
+
+      if (passed) {
+        grantXP(150, `Simulacro aprobado (${pct}%)`);
+      }
+
+      box.innerHTML = `
+        <div class="text-center space-y-5 py-4">
+          <div class="w-16 h-16 rounded-2xl ${passed ? 'bg-emerald-100 text-[#10B981]' : 'bg-red-100 text-[#DC2626]'} flex items-center justify-center text-3xl mx-auto">
+            <i class="fa-solid ${passed ? 'fa-award' : 'fa-circle-xmark'}"></i>
+          </div>
+          <div>
+            <p class="text-xs font-mono font-bold uppercase tracking-wider text-gray-400">Resultado del Simulacro Goethe / Telc</p>
+            <h3 class="text-3xl font-extrabold text-[#111827] mt-1">${state.examScore} / ${total} aciertos (${pct}%)</h3>
+            <p class="text-base font-bold ${passed ? 'text-[#10B981]' : 'text-[#DC2626]'} mt-1">${gradeText}</p>
+          </div>
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="startOfficialExam()" class="px-6 py-3 rounded-xl bg-[#111827] hover:bg-gray-800 text-white font-bold text-sm transition">
+              Repetir simulacro
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. COMPENDIO GRAMATICAL COMPLETO (5 PESTAÑAS DE REFERENCIA)
+    // =========================================================================
+    function switchGrammarTab(tab) {
+      document.querySelectorAll('.gtab-btn').forEach(b => {
+        b.className = 'gtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-gray-700 border border-gray-200 hover:border-gray-400 transition';
+      });
+      const active = document.getElementById(`gtab-${tab}`);
+      if (active) {
+        active.className = 'gtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#111827] text-white transition';
+      }
+
+      const box = document.getElementById('grammar-content-box');
+      if (tab === 'declinacion') {
+        box.innerHTML = `
+          <h3 class="text-lg font-extrabold text-[#111827] mb-3">Tabla Maestra de Artículos y Pronombres Personales (4 Casos)</h3>
+          <table class="w-full text-left border-collapse font-mono text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#111827] text-white">
+                <th class="p-3">Caso</th>
+                <th class="p-3 text-blue-300">Masculino</th>
+                <th class="p-3 text-red-300">Femenino</th>
+                <th class="p-3 text-emerald-300">Neutro</th>
+                <th class="p-3 text-amber-300">Plural</th>
+                <th class="p-3">Pronombres (ich/du/er/sie/es/wir/ihr/sie)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              <tr><td class="p-3 font-sans font-bold">Nominativo</td><td class="p-3 font-bold text-blue-700">der / ein</td><td class="p-3 font-bold text-[#DC2626]">die / eine</td><td class="p-3 font-bold text-[#10B981]">das / ein</td><td class="p-3 font-bold">die / —</td><td class="p-3">ich, du, er, sie, es, wir, ihr, sie/Sie</td></tr>
+              <tr class="bg-amber-50/40"><td class="p-3 font-sans font-bold">Acusativo</td><td class="p-3 font-extrabold text-[#DC2626]">den / einen</td><td class="p-3">die / eine</td><td class="p-3">das / ein</td><td class="p-3">die / —</td><td class="p-3">mich, dich, ihn, sie, es, uns, euch, sie/Sie</td></tr>
+              <tr><td class="p-3 font-sans font-bold">Dativo</td><td class="p-3 font-bold">dem / einem</td><td class="p-3 font-bold">der / einer</td><td class="p-3 font-bold">dem / einem</td><td class="p-3 font-bold">den (+n)</td><td class="p-3">mir, dir, ihm, ihr, ihm, uns, euch, ihnen/Ihnen</td></tr>
+              <tr class="bg-gray-50"><td class="p-3 font-sans font-bold">Genitivo</td><td class="p-3 font-bold">des (+s/es)</td><td class="p-3 font-bold">der / einer</td><td class="p-3 font-bold">des (+s/es)</td><td class="p-3 font-bold">der / —</td><td class="p-3">meiner, deiner, seiner, ihrer, seiner, unser, euer, ihrer</td></tr>
+            </tbody>
+          </table>
+        `;
+      } else if (tab === 'adjetivos') {
+        box.innerHTML = `
+          <h3 class="text-lg font-extrabold text-[#111827] mb-3">Declinación de Adjetivos: Débil (con der/die/das), Mixta (con ein/kein/mein) y Fuerte (sin artículo)</h3>
+          <table class="w-full text-left border-collapse font-mono text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#111827] text-white">
+                <th class="p-3">Tipo</th>
+                <th class="p-3">Masculino (Nom / Acc / Dat / Gen)</th>
+                <th class="p-3">Femenino (Nom / Acc / Dat / Gen)</th>
+                <th class="p-3">Neutro (Nom / Acc / Dat / Gen)</th>
+                <th class="p-3">Plural (Nom / Acc / Dat / Gen)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              <tr><td class="p-3 font-sans font-bold">1. Débil (tras der/die/das)</td><td class="p-3">-e / -en / -en / -en</td><td class="p-3">-e / -e / -en / -en</td><td class="p-3">-e / -e / -en / -en</td><td class="p-3">-en / -en / -en / -en</td></tr>
+              <tr class="bg-amber-50/40"><td class="p-3 font-sans font-bold">2. Mixta (tras ein/mein)</td><td class="p-3 font-bold text-[#DC2626]">-er / -en / -en / -en</td><td class="p-3 font-bold text-[#DC2626]">-e / -e / -en / -en</td><td class="p-3 font-bold text-[#DC2626]">-es / -es / -en / -en</td><td class="p-3">-en / -en / -en / -en</td></tr>
+              <tr><td class="p-3 font-sans font-bold">3. Fuerte (sin artículo)</td><td class="p-3">-er / -en / -em / -en</td><td class="p-3">-e / -e / -er / -er</td><td class="p-3">-es / -es / -em / -en</td><td class="p-3">-e / -e / -en / -er</td></tr>
+            </tbody>
+          </table>
+        `;
+      } else if (tab === 'verbos') {
+        box.innerHTML = `
+          <h3 class="text-lg font-extrabold text-[#111827] mb-3">Verbos Irregulares y Fuertes Esenciales (Infinitiv • Präteritum • Perfekt)</h3>
+          <table class="w-full text-left border-collapse font-mono text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#111827] text-white">
+                <th class="p-3">Infinitiv</th>
+                <th class="p-3">Präteritum (3ª Sg.)</th>
+                <th class="p-3">Perfekt (3ª Sg.)</th>
+                <th class="p-3 font-sans">Significado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              <tr><td class="p-3 font-bold">sein</td><td class="p-3">war</td><td class="p-3">ist gewesen</td><td class="p-3 font-sans">ser / estar</td></tr>
+              <tr><td class="p-3 font-bold">haben</td><td class="p-3">hatte</td><td class="p-3">hat gehabt</td><td class="p-3 font-sans">tener</td></tr>
+              <tr><td class="p-3 font-bold">werden</td><td class="p-3">wurde</td><td class="p-3">ist geworden</td><td class="p-3 font-sans">llegar a ser / hacerse</td></tr>
+              <tr><td class="p-3 font-bold">gehen</td><td class="p-3">ging</td><td class="p-3">ist gegangen</td><td class="p-3 font-sans">ir (a pie)</td></tr>
+              <tr><td class="p-3 font-bold">fahren</td><td class="p-3">fuhr</td><td class="p-3">ist gefahren</td><td class="p-3 font-sans">ir (en vehículo) / conducir</td></tr>
+              <tr><td class="p-3 font-bold">sprechen</td><td class="p-3">sprach</td><td class="p-3">hat gesprochen</td><td class="p-3 font-sans">hablar</td></tr>
+              <tr><td class="p-3 font-bold">sehen</td><td class="p-3">sah</td><td class="p-3">hat gesehen</td><td class="p-3 font-sans">ver</td></tr>
+              <tr><td class="p-3 font-bold">geben</td><td class="p-3">gab</td><td class="p-3">hat gegeben</td><td class="p-3 font-sans">dar / haber (es gibt)</td></tr>
+              <tr><td class="p-3 font-bold">nehmen</td><td class="p-3">nahm</td><td class="p-3">hat genommen</td><td class="p-3 font-sans">tomar / coger</td></tr>
+              <tr><td class="p-3 font-bold">wissen</td><td class="p-3">wusste</td><td class="p-3">hat gewusst</td><td class="p-3 font-sans">saber (un hecho)</td></tr>
+            </tbody>
+          </table>
+        `;
+      } else if (tab === 'preposiciones') {
+        box.innerHTML = `
+          <h3 class="text-lg font-extrabold text-[#111827] mb-4">Preposiciones Clasificadas por Caso Gramatical</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-2xl bg-red-50 border border-red-200">
+              <h4 class="font-extrabold text-[#DC2626] mb-1">Siempre Acusativo (DOGFU)</h4>
+              <p class="font-mono font-bold text-gray-900">durch, ohne, gegen, für, um</p>
+              <p class="text-xs text-gray-600 mt-1">Ej: <em>für meinen Bruder, ohne dich, um 8 Uhr.</em></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <h4 class="font-extrabold text-amber-900 mb-1">Siempre Dativo</h4>
+              <p class="font-mono font-bold text-gray-900">aus, bei, mit, nach, seit, von, zu, gegenüber</p>
+              <p class="text-xs text-gray-600 mt-1">Ej: <em>mit dem Auto, zu meiner Freundin, seit einem Jahr.</em></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+              <h4 class="font-extrabold text-blue-900 mb-1">Wechselpräpositionen (Wo? → Dat | Wohin? → Acc)</h4>
+              <p class="font-mono font-bold text-gray-900">in, an, auf, unter, über, vor, hinter, neben, zwischen</p>
+              <p class="text-xs text-gray-600 mt-1">Ej: <em>Ich gehe ins (in das) Kino. / Ich bin im (in dem) Kino.</em></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-gray-900 text-white">
+              <h4 class="font-extrabold text-[#EAB308] mb-1">Preposiciones de Genitivo (B2–C2)</h4>
+              <p class="font-mono font-bold">wegen, trotz, während, aufgrund, innerhalb, außerhalb, angesichts, zwecks</p>
+              <p class="text-xs text-gray-300 mt-1">Ej: <em>trotz des Regens, angesichts der aktuellen Lage.</em></p>
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <h3 class="text-lg font-extrabold text-[#111827] mb-4">Repertorio Avanzado C1–C2: Funktionsverbgefüge & Modalpartikeln</h3>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs sm:text-sm">
+            <div>
+              <h4 class="font-extrabold text-[#DC2626] uppercase tracking-wider mb-2">Funktionsverbgefüge (C1–C2)</h4>
+              <ul class="space-y-2 border border-gray-200 rounded-2xl p-4 bg-[#FAF9F6]">
+                <li><strong class="font-mono">in Betracht ziehen</strong> → considerar / contemplar</li>
+                <li><strong class="font-mono">zur Verfügung stellen</strong> → poner a disposición</li>
+                <li><strong class="font-mono">in Frage stellen</strong> → cuestionar / poner en duda</li>
+                <li><strong class="font-mono">in Kraft treten</strong> → entrar en vigor</li>
+                <li><strong class="font-mono">unter Beweis stellen</strong> → demostrar / poner a prueba</li>
+                <li><strong class="font-mono">Rücksprache halten mit</strong> → consultar previamente con</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-[#111827] uppercase tracking-wider mb-2">Modalpartikeln (Matices Pragmáticos)</h4>
+              <ul class="space-y-2 border border-gray-200 rounded-2xl p-4 bg-[#FAF9F6]">
+                <li><strong class="font-mono text-[#DC2626]">doch</strong> → apela a algo ya sabido o suaviza imperativos (<em>Komm doch!</em>)</li>
+                <li><strong class="font-mono text-[#DC2626]">ja</strong> → expresa sorpresa ante algo evidente (<em>Das ist ja toll!</em>)</li>
+                <li><strong class="font-mono text-[#DC2626]">halt / eben</strong> → resignación ante algo inevitable (<em>Es ist halt so.</em>)</li>
+                <li><strong class="font-mono text-[#DC2626]">wohl</strong> → suposición probable (<em>Er ist wohl schon zu Hause.</em>)</li>
+                <li><strong class="font-mono text-[#DC2626]">eigentlich</strong> → cambio de tema o matiz real (<em>Was machst du eigentlich?</em>)</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 11. PROGRESO DETALLADO POR NIVEL MCER Y REINICIO
+    // =========================================================================
+    function renderProgressBars() {
+      const container = document.getElementById('cefr-bars-container');
+      const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+      const colors = {
+        A1: 'bg-[#10B981]',
+        A2: 'bg-teal-500',
+        B1: 'bg-[#EAB308]',
+        B2: 'bg-orange-500',
+        C1: 'bg-[#DC2626]',
+        C2: 'bg-[#111827]'
+      };
+
+      container.innerHTML = levels.map(lvl => {
+        const lvlLessons = LESSONS_DATA.filter(l => l.level === lvl);
+        const done = lvlLessons.filter(l => state.completedLessons.includes(l.id)).length;
+        const pct = Math.round((done / lvlLessons.length) * 100);
+
+        return `
+          <div class="p-4 rounded-2xl bg-[#FAF9F6] border border-gray-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-sm text-[#111827]">${CEFR_META[lvl].name} <span class="text-xs font-normal text-gray-500">(${CEFR_META[lvl].subtitle})</span></span>
+              <span class="font-mono text-xs font-bold text-gray-700">${done}/4 • ${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
+              <div class="${colors[lvl]} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      state.xp = 0;
+      state.streak = 1;
+      state.completedLessons = [];
+      state.masteredCards = [];
+      saveState();
+      renderCEFRSelector();
+      renderLessonsGrid();
+      renderFlashcard();
+      renderProgressBars();
+      closeResetModal();
+      showToast('Todo el progreso ha sido reiniciado', 'info');
+    }
+
+    // =========================================================================
+    // 12. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initSpeechCheck();
+      refreshGlobalStatsUI();
+      renderCEFRSelector();
+      renderLessonsGrid();
+      filterFlashcards();
+      renderPracticeWorkspace();
+      switchGrammarTab('declinacion');
+    });
+  </script>
+</body>
+</html>
